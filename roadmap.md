@@ -1,4 +1,7 @@
 # Tasks
+- [x] Rebuild the homepage around the supplied compact premium sports-tech brief while preserving existing links and policies.
+- [x] Add consent-gated, data-driven coach story and verified partner sections that stay hidden until real content is supplied.
+- [x] Verify homepage interactions, links, layout at 360/390/430px and desktop, and run focused publication-rule tests.
 - [x] Unify customer-support links with the existing KERRI Kakao channel chat; preserve verbatim legal documents and coach lesson inquiries.
 - [x] Verify support navigation and mobile/desktop presentation; the external Kakao chat URL returns 200 and opens in a new tab, but sending a message requires Kakao access.
 - [x] Restyle the value list and comparison area using the supplied editorial brief.

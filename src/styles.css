@@ -405,3 +405,20 @@
 @media (prefers-reduced-motion: reduce) {
   .record-travel, .record-travel-y { animation: none !important; opacity: 0 !important; }
 }
+
+/* 홈: 코치앱에서 회원앱으로 한 번만 이어지는 연결 표시 */
+@keyframes homeRecordTravel {
+  from { opacity: 0; transform: translate(-18px, -50%); }
+  35% { opacity: 1; }
+  to { opacity: 0; transform: translate(18px, -50%); }
+}
+@utility home-connection-dot {
+  top: 50%;
+  opacity: 0;
+  .reveal-in & {
+    animation: homeRecordTravel 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.25s 1 both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-connection-dot { animation: none !important; opacity: 0 !important; }
+}

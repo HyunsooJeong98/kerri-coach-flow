@@ -173,7 +173,7 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const goSection = useSectionNav();
   const mobileItems = [
-    { label: "서비스 소개", id: "empathy" },
+    { label: "서비스 소개", id: "features" },
     { label: "코치앱", id: "features" },
     { label: "회원앱", to: "/member", isLink: true },
     { label: "요금제", to: "/pricing", isLink: true },
