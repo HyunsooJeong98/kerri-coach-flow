@@ -382,3 +382,26 @@
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
+
+/* 회원앱 페이지: 코치앱 → 회원앱 레슨 기록 전달 (진입 시 1회) */
+@keyframes recordTravel {
+  0% { left: 0%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+@keyframes recordTravelY {
+  0% { top: 0%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@utility record-travel {
+  .reveal-in & { animation: recordTravel 1.6s cubic-bezier(0.45, 0, 0.25, 1) 0.4s 2 both; }
+}
+@utility record-travel-y {
+  .reveal-in & { animation: recordTravelY 1.6s cubic-bezier(0.45, 0, 0.25, 1) 0.4s 2 both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .record-travel, .record-travel-y { animation: none !important; opacity: 0 !important; }
+}
