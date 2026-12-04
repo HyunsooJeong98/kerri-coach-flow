@@ -333,7 +333,7 @@ function AiProcess() {
   }, [inView, reduceMotion, visibleCount]);
 
   return (
-    <div ref={ref} className="flex h-full flex-col rounded-[1.75rem] bg-background p-6 sm:p-8">
+    <div ref={ref} className="sand-panel flex h-full flex-col p-6 sm:p-8">
       <div className="flex items-center justify-between gap-3">
         <p className="text-xs font-bold tracking-[0.12em] text-primary">AI 기록 생성 과정 · 예시</p>
         <span className="text-xs text-muted-foreground">음성 또는 직접 입력</span>
@@ -383,7 +383,7 @@ function AiProcess() {
 
 export function AiRecord() {
   return (
-    <Section id="ai-record" tone="cream" className="py-20 sm:py-24 lg:py-32">
+    <Section id="ai-record" className="py-20 sm:py-24 lg:py-32">
       <Container>
         <SectionHead
           eyebrow="AI Lesson Report"
@@ -529,12 +529,13 @@ export function Operations() {
 
 export function Connection() {
   return (
-    <section id="connection" className="bg-ink py-20 text-primary-foreground sm:py-24 lg:py-28">
+    <section id="connection" className="bg-background py-20 sm:py-24 lg:py-28">
       <Container>
+        <div className="sand-panel px-6 py-14 sm:px-10 sm:py-16 lg:px-14">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">Coach to Member</p>
           <h2 className="display-2 mt-4 break-keep">기록이 전달되고<br />코칭이 이어집니다</h2>
-          <p className="mx-auto mt-5 max-w-[40ch] break-keep leading-[1.75] text-primary-foreground/65">
+          <p className="mx-auto mt-5 max-w-[40ch] break-keep leading-[1.75] text-muted-foreground">
             코치가 남긴 레슨 기록과 일정, 메시지가 회원앱으로 연결됩니다. 레슨이 끝난 뒤에도 코치와 회원의 관계는 계속됩니다.
           </p>
         </Reveal>
@@ -546,16 +547,17 @@ export function Connection() {
             <ArrowRight className="rotate-90 sm:rotate-0" size={28} strokeWidth={1.4} />
             <span className="home-connection-dot absolute h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
           </div>
-          <div className="mx-auto flex w-full max-w-[260px] flex-col items-center rounded-[1.75rem] border border-primary-foreground/15 px-7 py-9 text-center">
+          <div className="mx-auto flex w-full max-w-[260px] flex-col items-center rounded-[1.75rem] border border-border/70 bg-card px-7 py-9 text-center shadow-[var(--shadow-soft)]">
             <img src={memberAppIcon.url} alt="케리 회원앱 아이콘" width={80} height={80} loading="lazy" className="h-20 w-20 rounded-[1.25rem]" />
             <h3 className="mt-5 text-xl font-bold">케리 회원앱</h3>
-            <p className="mt-2 break-keep text-sm leading-[1.75] text-primary-foreground/65">내 레슨 기록과 성장을<br />언제든 다시 확인해요</p>
+            <p className="mt-2 break-keep text-sm leading-[1.75] text-muted-foreground">내 레슨 기록과 성장을<br />언제든 다시 확인해요</p>
           </div>
         </Reveal>
         <div className="mt-9 text-center">
-          <Link to="/member" className="inline-flex min-h-12 items-center gap-2 font-semibold text-primary-foreground underline decoration-primary-foreground/30 underline-offset-8 transition-colors hover:decoration-primary-foreground">
+          <Link to="/member" className="inline-flex min-h-12 items-center gap-2 font-semibold text-primary underline decoration-primary/30 underline-offset-8 transition-colors hover:decoration-primary">
             회원앱 기능 자세히 보기 <ArrowRight size={18} />
           </Link>
+        </div>
         </div>
       </Container>
     </section>

@@ -68,7 +68,7 @@ const PLANS = [
 
 function PricingSummary() {
   return (
-    <Section id="pricing" tone="cream" className="py-20 sm:py-24 lg:py-28">
+    <Section id="pricing" className="py-20 sm:py-24 lg:py-28">
       <Container>
         <SectionHead
           eyebrow="요금제"
@@ -79,7 +79,7 @@ function PricingSummary() {
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {PLANS.map((plan, index) => (
             <Reveal key={plan.name} delay={index * 60}>
-              <div className={`flex h-full flex-col rounded-2xl border bg-card p-7 transition-transform duration-300 hover:-translate-y-1 ${plan.name === "Pro" ? "glow-card border-transparent" : "border-border shadow-[var(--shadow-soft)]"}`}>
+              <div className={`flex h-full flex-col p-7 transition-transform duration-300 hover:-translate-y-1 ${plan.name === "Pro" ? "glow-card rounded-2xl border border-transparent bg-card" : "sand-panel"}`}>
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-lg font-bold">{plan.name}</h3>
                   {plan.name === "Pro" && <span className="text-xs font-bold text-primary">가장 인기</span>}
@@ -181,19 +181,19 @@ function FAQ() {
 
 function FinalCTA() {
   return (
-    <section id="install" className="cta-dark relative overflow-hidden py-24 sm:py-28 lg:py-32">
+    <section id="install" className="cta-clay relative overflow-hidden py-24 sm:py-28 lg:py-32">
       <Container className="text-center">
         <Reveal>
-          <h2 className="mx-auto max-w-[24ch] break-keep text-[clamp(1.8rem,1.25rem+2.4vw,3.1rem)] font-extrabold leading-[1.3] tracking-tight">
+          <h2 className="mx-auto max-w-[24ch] break-keep text-[clamp(1.8rem,1.25rem+2.4vw,3.1rem)] font-extrabold leading-[1.3] tracking-tight text-cream">
             좋은 강사의 차이를<br />케리와 함께 만들어보세요
           </h2>
-          <p className="mx-auto mt-5 break-keep text-lg leading-[1.75] text-cream/75">
+          <p className="mx-auto mt-5 break-keep text-lg leading-[1.75] text-cream/90">
             코칭은 더 전문적으로<br />레슨 관리는 더 간편하게
           </p>
           <Link to="/download" className="btn-base btn-light mt-8">
             코치앱 설치하기 <ArrowRight size={18} />
           </Link>
-          <div className="mt-8 flex justify-center [&_img]:h-11">
+          <div className="mt-8 inline-flex rounded-[1.25rem] bg-cream px-5 py-3 [&_img]:h-11">
             <StoreBadges appStoreUrl={COACH_APP_URL} playStoreUrl={COACH_PLAY_URL} />
           </div>
         </Reveal>

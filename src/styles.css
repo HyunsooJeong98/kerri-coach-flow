@@ -476,12 +476,22 @@
   font-weight: 600;
   box-shadow: var(--shadow-soft);
 }
-@utility cta-dark {
-  background:
-    radial-gradient(50% 70% at 20% 0%, color-mix(in oklab, var(--clay) 45%, transparent), transparent 70%),
-    radial-gradient(40% 60% at 90% 100%, color-mix(in oklab, var(--clay) 30%, transparent), transparent 70%),
-    var(--ink);
+@utility cta-clay {
+  background-color: var(--clay);
+  background-image:
+    radial-gradient(55% 75% at 12% 0%, color-mix(in oklab, var(--clay-dark) 55%, transparent), transparent 72%),
+    radial-gradient(45% 65% at 92% 100%, color-mix(in oklab, var(--clay-dark) 45%, transparent), transparent 70%);
   color: var(--cream);
+}
+@utility sand-panel {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--sand) 46%, var(--background)),
+    color-mix(in oklab, var(--sand) 26%, var(--background))
+  );
+  border: 1px solid color-mix(in oklab, var(--sand) 90%, var(--ink) 10%);
+  border-radius: 2rem;
+  box-shadow: var(--shadow-soft);
 }
 @utility glow-card {
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--clay) 40%, transparent), 0 30px 80px -30px color-mix(in oklab, var(--clay) 55%, transparent);
