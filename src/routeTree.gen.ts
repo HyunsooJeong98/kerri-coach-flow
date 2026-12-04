@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountDeletionRouteImport } from './routes/account-deletion'
+import { Route as CoachStoryRouteImport } from './routes/coach-story'
 import { Route as CoachesRouteImport } from './routes/coaches'
 import { Route as DownloadRouteImport } from './routes/download'
 import { Route as MemberRouteImport } from './routes/member'
@@ -29,6 +30,11 @@ const IndexRoute = IndexRouteImport.update({
 const AccountDeletionRoute = AccountDeletionRouteImport.update({
   id: '/account-deletion',
   path: '/account-deletion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoachStoryRoute = CoachStoryRouteImport.update({
+  id: '/coach-story',
+  path: '/coach-story',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CoachesRoute = CoachesRouteImport.update({
@@ -80,6 +86,7 @@ const CoachSlugRoute = CoachSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account-deletion': typeof AccountDeletionRoute
+  '/coach-story': typeof CoachStoryRoute
   '/coaches': typeof CoachesRoute
   '/download': typeof DownloadRoute
   '/member': typeof MemberRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account-deletion': typeof AccountDeletionRoute
+  '/coach-story': typeof CoachStoryRoute
   '/coaches': typeof CoachesRoute
   '/download': typeof DownloadRoute
   '/member': typeof MemberRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/account-deletion': typeof AccountDeletionRoute
+  '/coach-story': typeof CoachStoryRoute
   '/coaches': typeof CoachesRoute
   '/download': typeof DownloadRoute
   '/member': typeof MemberRoute
@@ -122,6 +131,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/account-deletion'
+    | '/coach-story'
     | '/coaches'
     | '/download'
     | '/member'
@@ -135,6 +145,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/account-deletion'
+    | '/coach-story'
     | '/coaches'
     | '/download'
     | '/member'
@@ -148,6 +159,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/account-deletion'
+    | '/coach-story'
     | '/coaches'
     | '/download'
     | '/member'
@@ -162,6 +174,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountDeletionRoute: typeof AccountDeletionRoute
+  CoachStoryRoute: typeof CoachStoryRoute
   CoachesRoute: typeof CoachesRoute
   DownloadRoute: typeof DownloadRoute
   MemberRoute: typeof MemberRoute
@@ -187,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/account-deletion'
       fullPath: '/account-deletion'
       preLoaderRoute: typeof AccountDeletionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/coach-story': {
+      id: '/coach-story'
+      path: '/coach-story'
+      fullPath: '/coach-story'
+      preLoaderRoute: typeof CoachStoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/coaches': {
@@ -258,6 +278,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountDeletionRoute: AccountDeletionRoute,
+  CoachStoryRoute: CoachStoryRoute,
   CoachesRoute: CoachesRoute,
   DownloadRoute: DownloadRoute,
   MemberRoute: MemberRoute,
