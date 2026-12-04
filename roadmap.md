@@ -18,3 +18,5 @@
 - [x] Reword the 02 copy to match the notification-arrival photo.
 - [x] Create a mobile-friendly coach contribution form with optional academy introduction, photo previews, explicit publication consent, and validation.
 - [ ] Enable actual contribution receipt and photo storage — blocked by disabled Lovable Cloud.
+- [x] Renew the homepage using Oncourt's bold sports presentation, preserving KERRI branding, actual app screens, pricing, policies and links.
+- [x] Verify renewed homepage navigation, downloads, FAQ, images and mobile/desktop layouts.

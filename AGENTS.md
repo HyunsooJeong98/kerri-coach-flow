@@ -17,3 +17,4 @@
 - Customer-support entry points reuse ContactLink and the shared contact URL so destinations remain consistent without changing verbatim legal documents or coach lesson inquiries.
 - Member page (/member) app screenshots are registered in src/components/landing/member/screens.ts; a null src renders a visible "이미지 교체 예정" placeholder, so no fake app UI is ever drawn and swapping in real captures is a one-line change.
 - Coach contribution drafts use a shared Zod schema and remain memory-only with submission disabled until a permitted storage service is connected; this prevents false receipt confirmations and accidental publication.
+- Homepage sports styling is scoped under `home-renewed` with a dedicated navigation component, so reference-inspired changes do not restyle service or legal pages.
