@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ContactLink } from "@/components/landing/ContactLink";
+import { BrandLockup } from "@/components/landing/BrandMark";
 
 export function Chapter({ children }: { children: string }) {
   return (
@@ -37,13 +38,7 @@ export function PolicyLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5 lg:px-8">
-          <Link
-            to="/"
-            className="text-xl font-extrabold tracking-tight text-foreground"
-            style={{ letterSpacing: "-0.04em" }}
-          >
-            KERRI
-          </Link>
+          <BrandLockup />
           <Link
             to="/"
             className="text-sm font-medium text-foreground/70 transition-colors hover:text-primary"

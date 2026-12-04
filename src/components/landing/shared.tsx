@@ -1,7 +1,7 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import kerriLogo from "@/assets/kerri-logo.jpg.asset.json";
 import { ContactLink } from "@/components/landing/ContactLink";
+import { BrandLockup } from "@/components/landing/BrandMark";
 
 /** 고정 헤더의 실제 높이(모바일 메뉴 확장분 제외)를 계산 */
 export function headerOffset() {
@@ -217,19 +217,7 @@ export function Nav() {
       }`}
     >
       <Container className="flex h-16 items-center justify-between">
-        <Link
-          to="/"
-          onClick={() => scrollTo("top")}
-          className="flex min-w-0 items-center gap-2 text-[1.15rem] font-extrabold leading-none text-foreground sm:text-[1.35rem] sm:gap-2.5"
-          style={{ letterSpacing: "-0.05em" }}
-        >
-          <img
-            src={kerriLogo.url}
-            alt="KERRI 로고"
-            className="h-7 w-7 shrink-0 rounded-lg object-contain sm:h-8 sm:w-8"
-          />
-          <span className="truncate">KERRI</span>
-        </Link>
+        <BrandLockup onNavigate={() => scrollTo("top")} />
 
         <nav className="hidden lg:flex items-center gap-10 text-[0.95rem] font-medium text-foreground/70">
           {desktopItems.map((i) =>
@@ -292,22 +280,12 @@ export function Nav() {
       >
         <Container className="flex min-h-[100dvh] flex-col py-0">
           <div className="flex h-16 shrink-0 items-center justify-between">
-            <Link
-              to="/"
-              onClick={() => {
+            <BrandLockup
+              onNavigate={() => {
                 setOpen(false);
                 scrollTo("top");
               }}
-              className="flex min-w-0 items-center gap-2 text-[1.15rem] font-extrabold leading-none text-foreground sm:gap-2.5 sm:text-[1.35rem]"
-              style={{ letterSpacing: "-0.05em" }}
-            >
-              <img
-                src={kerriLogo.url}
-                alt="KERRI 로고"
-                className="h-7 w-7 shrink-0 rounded-lg object-contain sm:h-8 sm:w-8"
-              />
-              <span className="truncate">KERRI</span>
-            </Link>
+            />
             <button
               type="button"
               aria-label="메뉴 닫기"

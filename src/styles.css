@@ -485,3 +485,45 @@
 @utility glow-card {
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--clay) 40%, transparent), 0 30px 80px -30px color-mix(in oklab, var(--clay) 55%, transparent);
 }
+
+/* ── Brand lockup (header) ────────────────────────────────── */
+@utility brand-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 0.45rem;
+  background-color: var(--clay);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent),
+    inset 0 1px 0 color-mix(in oklab, #fff 45%, transparent),
+    0 2px 6px -2px color-mix(in oklab, var(--ink) 25%, transparent),
+    0 12px 26px -14px color-mix(in oklab, var(--clay) 85%, transparent);
+}
+
+@utility brand-halo {
+  position: absolute;
+  inset: -5px;
+  border-radius: 0.9rem;
+  background: color-mix(in oklab, var(--clay) 62%, transparent);
+  filter: blur(9px);
+}
+
+@utility brand-wordmark {
+  background-image: linear-gradient(
+    178deg,
+    var(--ink) 0%,
+    var(--charcoal) 42%,
+    color-mix(in oklab, var(--clay-dark) 78%, var(--ink)) 100%
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+@utility brand-caption {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  color: color-mix(in oklab, var(--clay-dark) 62%, var(--muted-foreground));
+}
