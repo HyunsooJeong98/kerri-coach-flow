@@ -58,15 +58,19 @@ export function Hero() {
   });
 
   return (
-    <section id="top" ref={ref} className="hero-enter relative overflow-hidden bg-background">
+    <section id="top" ref={ref} className="hero-enter hero-mesh relative overflow-hidden">
+      <div aria-hidden="true" className="grid-fade pointer-events-none absolute inset-0" />
       <Container className="grid min-h-[calc(100svh-4rem)] items-center gap-10 py-12 sm:py-16 lg:grid-cols-[0.94fr_1.06fr] lg:gap-8 lg:py-10">
         <motion.div style={{ y: copyY }} className="relative z-10 text-center lg:text-left">
-          <motion.p {...enter(0.05)} className="eyebrow">
-            AI Lesson & Member Management
-          </motion.p>
+          <motion.div {...enter(0.05)}>
+            <span className="pill-badge">
+              <span className="rounded-full bg-primary px-2 py-0.5 text-[0.7rem] font-bold text-primary-foreground">NEW</span>
+              AI 레슨 기록 · 회원 관리
+            </span>
+          </motion.div>
           <motion.h1 {...enter(0.14)} className="hero-display mt-5 break-keep lg:mt-7">
             <span className="block">회원이 알아보는</span>
-            <span className="block text-primary">좋은 강사의 차이</span>
+            <span className="text-gradient block pb-1">좋은 강사의 차이</span>
           </motion.h1>
           <motion.p {...enter(0.24)} className="lead mx-auto mt-6 max-w-[34ch] break-keep lg:mx-0">
             가르치는 순간부터 회원의 성장까지.
@@ -132,7 +136,7 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.2 }}
-            className="hero-enter absolute inset-x-[10%] bottom-[3%] -z-10 h-[52%] rounded-full bg-accent/70 blur-3xl"
+            className="hero-enter absolute inset-x-[10%] bottom-[3%] -z-10 h-[60%] rounded-full bg-primary/25 blur-3xl"
           />
         </motion.div>
       </Container>

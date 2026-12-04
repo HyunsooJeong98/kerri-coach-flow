@@ -441,3 +441,47 @@
     animation: none !important;
   }
 }
+
+/* ── Startup polish: mesh glow, grid, gradient text ───────── */
+@utility hero-mesh {
+  background:
+    radial-gradient(60% 50% at 78% 30%, color-mix(in oklab, var(--clay) 26%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 12% 85%, color-mix(in oklab, var(--clay) 14%, transparent), transparent 70%),
+    radial-gradient(80% 60% at 50% -10%, color-mix(in oklab, var(--cream) 90%, transparent), transparent 70%),
+    var(--background);
+}
+@utility grid-fade {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--ink) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--ink) 6%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+}
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--clay-dark), var(--clay) 45%, oklch(0.72 0.12 55));
+  background-clip: text;
+  color: transparent;
+}
+@utility pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--clay) 28%, transparent);
+  background: color-mix(in oklab, var(--card) 70%, transparent);
+  backdrop-filter: blur(10px);
+  padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
+}
+@utility cta-dark {
+  background:
+    radial-gradient(50% 70% at 20% 0%, color-mix(in oklab, var(--clay) 45%, transparent), transparent 70%),
+    radial-gradient(40% 60% at 90% 100%, color-mix(in oklab, var(--clay) 30%, transparent), transparent 70%),
+    var(--ink);
+  color: var(--cream);
+}
+@utility glow-card {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--clay) 40%, transparent), 0 30px 80px -30px color-mix(in oklab, var(--clay) 55%, transparent);
+}

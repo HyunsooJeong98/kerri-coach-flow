@@ -79,7 +79,7 @@ function PricingSummary() {
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {PLANS.map((plan, index) => (
             <Reveal key={plan.name} delay={index * 60}>
-              <div className={`flex h-full flex-col border-t-2 pt-7 ${plan.name === "Pro" ? "border-primary" : "border-foreground/15"}`}>
+              <div className={`flex h-full flex-col rounded-2xl border bg-card p-7 transition-transform duration-300 hover:-translate-y-1 ${plan.name === "Pro" ? "glow-card border-transparent" : "border-border shadow-[var(--shadow-soft)]"}`}>
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-lg font-bold">{plan.name}</h3>
                   {plan.name === "Pro" && <span className="text-xs font-bold text-primary">가장 인기</span>}
@@ -181,13 +181,13 @@ function FAQ() {
 
 function FinalCTA() {
   return (
-    <section id="install" className="bg-primary py-20 text-primary-foreground sm:py-24 lg:py-28">
+    <section id="install" className="cta-dark relative overflow-hidden py-24 sm:py-28 lg:py-32">
       <Container className="text-center">
         <Reveal>
           <h2 className="mx-auto max-w-[24ch] break-keep text-[clamp(1.8rem,1.25rem+2.4vw,3.1rem)] font-extrabold leading-[1.3] tracking-tight">
             좋은 강사의 차이를<br />케리와 함께 만들어보세요
           </h2>
-          <p className="mx-auto mt-5 break-keep text-lg leading-[1.75] text-primary-foreground/80">
+          <p className="mx-auto mt-5 break-keep text-lg leading-[1.75] text-cream/75">
             코칭은 더 전문적으로<br />레슨 관리는 더 간편하게
           </p>
           <Link to="/download" className="btn-base btn-light mt-8">
