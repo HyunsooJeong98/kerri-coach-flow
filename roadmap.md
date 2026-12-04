@@ -1,4 +1,7 @@
 # Tasks
+- [x] Replace the generic startup-style homepage with an original court-line and coaching-journal visual system while preserving content and actions.
+- [x] Use the supplied 73/100 assessment to target a 90/100-level result, prioritizing originality, premium feel, mobile UX and product communication.
+- [x] Verify the redesigned homepage at mobile and desktop sizes, including scroll story, AI sequence, operations, pricing, FAQ and links.
 - [x] Rebuild the homepage around the supplied compact premium sports-tech brief while preserving existing links and policies.
 - [x] Add consent-gated, data-driven coach story and verified partner sections that stay hidden until real content is supplied.
 - [x] Verify homepage interactions, links, layout at 360/390/430px and desktop, and run focused publication-rule tests.
