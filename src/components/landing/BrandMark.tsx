@@ -42,7 +42,7 @@ export function BrandLockup({
         <span className="brand-wordmark text-[1.24rem] font-extrabold leading-none tracking-[-0.055em] transition-[letter-spacing] duration-500 ease-out group-hover/brand:tracking-[-0.03em]">
           KERRI
         </span>
-        <span className="brand-caption truncate">코치 운영 플랫폼</span>
+        <span className="brand-caption truncate">스마트 코칭 플랫폼</span>
       </span>
     </Link>
   );
