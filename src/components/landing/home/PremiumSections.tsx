@@ -49,97 +49,82 @@ export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const visualY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 56]);
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 24]);
+  const tilt = useTransform(scrollYProgress, [0, 0.6], [reduceMotion ? 0 : 18, 0]);
+  const stageY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : -40]);
   const enter = (delay: number) => ({
-    initial: { opacity: 0, y: 24 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] as const },
+    initial: { opacity: 0, y: 24, filter: "blur(8px)" },
+    animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+    transition: { duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] as const },
   });
+  const phones = [
+    { src: appHome.url, alt: "KERRI 코치앱 홈. 전체 회원 수와 오늘 레슨, 회원별 남은 횟수를 보여줍니다.", label: "회원 홈", cls: "hidden w-[24%] translate-y-[14%] -rotate-[7deg] sm:block", d: 0.45 },
+    { src: appReportSummary.url, alt: "KERRI AI 레슨 기록. 오늘 레슨 요약과 이전 레슨 대비 변화를 보여줍니다.", label: "AI 레슨 기록", cls: "z-10 w-[62%] sm:w-[30%]", d: 0.3 },
+    { src: scheduleWeekly.url, alt: "KERRI 코치앱 주간 일정. 시간대별 레슨을 한눈에 보여줍니다.", label: "주간 일정", cls: "hidden w-[24%] translate-y-[14%] rotate-[7deg] sm:block", d: 0.55 },
+  ];
 
   return (
-    <section id="top" ref={ref} className="hero-enter hero-mesh relative overflow-hidden">
-      <div aria-hidden="true" className="grid-fade pointer-events-none absolute inset-0" />
-      <Container className="grid min-h-[calc(100svh-4rem)] items-center gap-10 py-12 sm:py-16 lg:grid-cols-[0.94fr_1.06fr] lg:gap-8 lg:py-10">
-        <motion.div style={{ y: copyY }} className="relative z-10 text-center lg:text-left">
+    <section id="top" ref={ref} className="hero-enter px-2 pt-2 sm:px-3 sm:pt-3">
+      <div className="hero-stage noise relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.5rem]">
+        <div aria-hidden="true" className="hero-aurora pointer-events-none absolute inset-0" />
+        <div aria-hidden="true" className="hero-lines pointer-events-none absolute inset-0" />
+        <Container className="relative z-10 flex flex-col items-center pt-16 text-center sm:pt-24 lg:pt-28">
           <motion.div {...enter(0.05)}>
-            <span className="pill-badge">
-              <span className="rounded-full bg-primary px-2 py-0.5 text-[0.7rem] font-bold text-primary-foreground">NEW</span>
+            <span className="hero-chip">
+              <span className="hero-chip-dot" />
               AI 레슨 기록 · 회원 관리
             </span>
           </motion.div>
-          <motion.h1 {...enter(0.14)} className="hero-display mt-5 break-keep lg:mt-7">
+          <motion.h1 {...enter(0.14)} className="hero-giant mt-7 break-keep">
             <span className="block">회원이 알아보는</span>
-            <span className="text-gradient block pb-1">좋은 강사의 차이</span>
+            <span className="hero-shine block pb-2">좋은 강사의 차이</span>
           </motion.h1>
-          <motion.p {...enter(0.24)} className="lead mx-auto mt-6 max-w-[34ch] break-keep lg:mx-0">
+          <motion.p {...enter(0.24)} className="mx-auto mt-6 max-w-[34ch] break-keep text-base leading-[1.7] text-[var(--cream)]/70 lg:text-lg">
             가르치는 순간부터 회원의 성장까지.
             <br />
             코칭의 모든 순간을 케리와 함께하세요.
           </motion.p>
-          <motion.div
-            {...enter(0.34)}
-            className="mt-8 flex w-full flex-col justify-center gap-3 min-[420px]:w-auto min-[420px]:flex-row lg:justify-start"
-          >
-            <Link to="/download" className="btn-base btn-primary">
+          <motion.div {...enter(0.34)} className="mt-9 flex w-full flex-col justify-center gap-3 min-[420px]:w-auto min-[420px]:flex-row">
+            <Link to="/download" className="btn-base btn-primary hero-cta">
               코치앱 설치하기 <ArrowRight size={17} />
             </Link>
-            <button type="button" onClick={() => scrollTo("features")} className="btn-base btn-ghost">
+            <button type="button" onClick={() => scrollTo("features")} className="btn-base hero-ghost">
               기능 살펴보기 <ArrowDown size={17} />
             </button>
           </motion.div>
-          <motion.p {...enter(0.42)} className="mt-5 text-sm text-muted-foreground">
+          <motion.p {...enter(0.42)} className="mt-5 text-sm text-[var(--cream)]/50">
             14일 무료 체험 · 언제든 해지 가능
           </motion.p>
-        </motion.div>
 
-        <motion.div
-          style={{ y: visualY }}
-          className="relative mx-auto h-[390px] w-full max-w-[580px] sm:h-[520px] lg:h-[620px] lg:max-w-none"
-          aria-label="KERRI 코치앱의 레슨 기록, 회원 관리, 일정 관리 화면"
-        >
           <motion.div
-            {...enter(0.22)}
-            className="absolute left-[24%] top-[2%] z-20 w-[49%] max-w-[275px] lg:left-[28%] lg:top-[1%]"
+            style={{ rotateX: tilt, y: stageY, transformPerspective: 1400 }}
+            className="relative mt-14 flex w-full max-w-[1040px] items-start justify-center gap-[3%] sm:mt-20"
+            aria-label="KERRI 코치앱의 레슨 기록, 회원 관리, 일정 관리 화면"
           >
-            <ProductImage
-              src={appReportSummary.url}
-              alt="KERRI AI 레슨 기록. 오늘 레슨 요약과 이전 레슨 대비 변화를 보여줍니다."
-              priority
-              className="shadow-[var(--shadow-lift)]"
-            />
+            <div aria-hidden="true" className="hero-halo absolute inset-x-[15%] top-[10%] h-[70%]" />
+            {phones.map((p) => (
+              <motion.figure key={p.label} {...enter(p.d)} className={`relative ${p.cls}`}>
+                <figcaption className="hero-label">{p.label}</figcaption>
+                <ProductImage src={p.src} alt={p.alt} priority className="hero-phone" />
+              </motion.figure>
+            ))}
           </motion.div>
-          <motion.div
-            {...enter(0.38)}
-            className="absolute bottom-[4%] left-0 z-10 w-[37%] max-w-[205px] lg:bottom-[9%] lg:left-[1%]"
-          >
-            <ProductImage
-              src={appHome.url}
-              alt="KERRI 코치앱 홈. 전체 회원 수와 오늘 레슨, 회원별 남은 횟수를 보여줍니다."
-              priority
-              className="shadow-[var(--shadow-soft)]"
-            />
-          </motion.div>
-          <motion.div
-            {...enter(0.48)}
-            className="absolute bottom-[11%] right-0 z-30 w-[36%] max-w-[200px] lg:bottom-[15%] lg:right-[1%]"
-          >
-            <ProductImage
-              src={scheduleWeekly.url}
-              alt="KERRI 코치앱 주간 일정. 시간대별 레슨을 한눈에 보여줍니다."
-              priority
-              className="shadow-[var(--shadow-lift)]"
-            />
-          </motion.div>
-          <motion.div
-            aria-hidden="true"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="hero-enter absolute inset-x-[10%] bottom-[3%] -z-10 h-[60%] rounded-full bg-primary/25 blur-3xl"
-          />
-        </motion.div>
-      </Container>
+        </Container>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-40 bg-linear-to-t from-[var(--ink)] to-transparent" />
+      </div>
+      <div className="marquee-mask mt-0 overflow-hidden py-6" aria-label="KERRI 주요 기능">
+        <div className="marquee-track flex w-max gap-10">
+          {[0, 1].map((k) => (
+            <div key={k} aria-hidden={k === 1} className="flex shrink-0 gap-10">
+              {["AI 레슨 기록", "스케줄 관리", "레슨권 · 잔여 횟수", "결제 · 미납 관리", "레슨 알림", "회원앱 연동", "재등록 관리"].map((t) => (
+                <span key={t} className="flex items-center gap-10 text-sm font-semibold text-muted-foreground">
+                  {t}
+                  <span className="h-1 w-1 rounded-full bg-primary" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
