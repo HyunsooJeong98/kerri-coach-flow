@@ -422,3 +422,22 @@
 @media (prefers-reduced-motion: reduce) {
   .home-connection-dot { animation: none !important; opacity: 0 !important; }
 }
+
+/* AI 기록 생성 과정: 작은 파형만 움직이고 주변 화면은 고정 */
+@keyframes voicePulse {
+  from { transform: scaleY(0.42); opacity: 0.45; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+@utility voice-bar {
+  transform-origin: center;
+  animation: voicePulse 0.9s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .voice-bar { animation: none !important; transform: scaleY(0.65); opacity: 0.65; }
+  #top.hero-enter [style] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

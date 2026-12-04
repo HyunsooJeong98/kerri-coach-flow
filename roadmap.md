@@ -16,3 +16,7 @@
 - [x] Review existing traffic/click measurement and report app-conversion and Core Web Vitals limitations before publication; details recorded in SEO_REVIEW.md.
 - [x] Replace the coach-app push-notification photo (02) with the supplied lock-screen alert screenshot and keep it readable next to the payment photo.
 - [x] Reword the 02 copy to match the notification-arrival photo.
+- [x] Rebuild the homepage with a screenshot-led premium hero and staggered entrance.
+- [x] Add the responsive five-step coach-day scroll story and AI report sequence.
+- [x] Create interactive operations and coach-to-member connection sections using verified content only.
+- [x] Verify mobile/desktop layouts, reduced motion, links, tests and build output.
