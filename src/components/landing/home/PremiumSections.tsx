@@ -64,21 +64,19 @@ export function Hero() {
 
   return (
     <section id="top" ref={ref} className="hero-enter px-2 pt-2 sm:px-3 sm:pt-3">
-      <div className="hero-stage noise relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.5rem]">
-        <div aria-hidden="true" className="hero-aurora pointer-events-none absolute inset-0" />
-        <div aria-hidden="true" className="hero-lines pointer-events-none absolute inset-0" />
-        <Container className="relative z-10 flex flex-col items-center pt-16 text-center sm:pt-24 lg:pt-28">
+      <div className="hero-stage relative overflow-hidden rounded-[1.25rem] sm:rounded-[1.5rem]">
+        <Container className="relative z-10 flex flex-col items-center pb-14 pt-14 text-center sm:pb-20 sm:pt-20 lg:pb-24 lg:pt-24">
           <motion.div {...enter(0.05)}>
             <span className="hero-chip">
               <span className="hero-chip-dot" />
               AI 레슨 기록 · 회원 관리
             </span>
           </motion.div>
-          <motion.h1 {...enter(0.14)} className="hero-giant mt-7 break-keep">
+          <motion.h1 {...enter(0.14)} className="hero-giant mt-6 break-keep">
             <span className="block">회원이 알아보는</span>
             <span className="hero-shine block pb-2">좋은 강사의 차이</span>
           </motion.h1>
-          <motion.p {...enter(0.24)} className="mx-auto mt-6 max-w-[34ch] break-keep text-base leading-[1.7] text-[var(--cream)]/70 lg:text-lg">
+          <motion.p {...enter(0.24)} className="mx-auto mt-6 max-w-[34ch] break-keep text-base leading-[1.7] text-[var(--ink)]/65 lg:text-lg">
             가르치는 순간부터 회원의 성장까지.
             <br />
             코칭의 모든 순간을 케리와 함께하세요.
@@ -91,17 +89,16 @@ export function Hero() {
               기능 살펴보기 <ArrowDown size={17} />
             </button>
           </motion.div>
-          <motion.p {...enter(0.42)} className="mt-5 text-sm text-[var(--cream)]/50">
+          <motion.p {...enter(0.42)} className="mt-5 text-sm text-[var(--ink)]/50">
             14일 무료 체험 · 언제든 해지 가능
           </motion.p>
 
           <motion.div
             style={{ rotateX: tilt, y: stageY, transformPerspective: 1400 }}
-            className="relative mt-14 flex w-full max-w-[1040px] items-start justify-center gap-[3%] sm:mt-20"
+            className="relative mt-12 flex w-full max-w-[960px] items-start justify-center gap-[4%] sm:mt-16"
             aria-label="KERRI 코치앱의 레슨 기록, 회원 관리, 일정 관리 화면"
           >
-            <div aria-hidden="true" className="hero-halo absolute inset-x-[15%] top-[10%] h-[70%]" />
-            {phones.map((p) => (
+                        {phones.map((p) => (
               <motion.figure key={p.label} {...enter(p.d)} className={`relative ${p.cls}`}>
                 <figcaption className="hero-label">{p.label}</figcaption>
                 <ProductImage src={p.src} alt={p.alt} priority className="hero-phone" />
@@ -109,7 +106,6 @@ export function Hero() {
             ))}
           </motion.div>
         </Container>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-40 bg-linear-to-t from-[var(--ink)] to-transparent" />
       </div>
       <div className="marquee-mask mt-0 overflow-hidden py-6" aria-label="KERRI 주요 기능">
         <div className="marquee-track flex w-max gap-10">

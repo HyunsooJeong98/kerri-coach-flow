@@ -64,6 +64,7 @@
   --clay-dark: #A55E45;
   --ink: #241E1A;
   --charcoal: #332C27;
+  --sand: #E8DDD2;
 
   --shadow-soft: 0 8px 24px -16px rgba(36, 30, 26, 0.12);
   --shadow-lift: 0 2px 4px rgba(36, 30, 26, 0.04), 0 28px 60px -28px rgba(36, 30, 26, 0.22);
@@ -528,87 +529,55 @@
   color: color-mix(in oklab, var(--clay-dark) 62%, var(--muted-foreground));
 }
 
-/* ── Hero stage (dark, startup-style) ─────────────────────── */
+/* ── Hero stage (soft sand, minimal) ──────────────────────── */
 @utility hero-stage {
-  background: var(--ink);
-  color: var(--cream);
-}
-@utility hero-aurora {
-  background:
-    radial-gradient(48% 38% at 50% 0%, color-mix(in oklab, var(--clay) 70%, transparent), transparent 70%),
-    radial-gradient(30% 30% at 12% 30%, color-mix(in oklab, var(--clay-dark) 45%, transparent), transparent 70%),
-    radial-gradient(30% 30% at 88% 34%, color-mix(in oklab, oklch(0.72 0.12 55) 35%, transparent), transparent 70%);
-  animation: auroraDrift 14s ease-in-out infinite alternate;
-}
-@keyframes auroraDrift {
-  from { transform: translate3d(0, -2%, 0) scale(1); }
-  to { transform: translate3d(0, 3%, 0) scale(1.08); }
-}
-@utility hero-lines {
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--cream) 7%, transparent) 1px, transparent 1px);
-  background-size: 120px 100%;
-  mask-image: linear-gradient(to bottom, black, transparent 70%);
+  background: var(--sand);
+  color: var(--ink);
 }
 @utility hero-giant {
-  font-size: clamp(2.5rem, 1.2rem + 6.4vw, 6rem);
-  line-height: 1.08;
+  font-size: clamp(2.375rem, 1.3rem + 5.2vw, 5.25rem);
+  line-height: 1.1;
   font-weight: 800;
-  letter-spacing: -0.055em;
-  color: var(--cream);
+  letter-spacing: -0.05em;
+  color: var(--ink);
 }
 @utility hero-shine {
-  background: linear-gradient(100deg, oklch(0.86 0.08 60), var(--clay) 45%, oklch(0.8 0.1 55) 70%, var(--cream));
-  background-size: 200% 100%;
-  background-clip: text;
-  color: transparent;
-  animation: shineMove 6s ease-in-out infinite alternate;
+  color: var(--clay-dark);
 }
-@keyframes shineMove { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 @utility hero-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  border-radius: 999px;
-  padding: 0.45rem 1rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: color-mix(in oklab, var(--cream) 85%, transparent);
-  border: 1px solid color-mix(in oklab, var(--cream) 16%, transparent);
-  background: color-mix(in oklab, var(--cream) 6%, transparent);
-  backdrop-filter: blur(12px);
+  gap: 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: color-mix(in oklab, var(--ink) 70%, transparent);
 }
 @utility hero-chip-dot {
-  width: 0.45rem;
-  height: 0.45rem;
+  width: 0.4rem;
+  height: 0.4rem;
   border-radius: 999px;
   background: var(--clay);
-  box-shadow: 0 0 0 4px color-mix(in oklab, var(--clay) 30%, transparent), 0 0 14px var(--clay);
 }
 @utility hero-cta {
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--cream) 18%, transparent) inset, 0 18px 50px -12px color-mix(in oklab, var(--clay) 90%, transparent);
+  box-shadow: none;
 }
 @utility hero-ghost {
-  color: var(--cream);
-  border: 1px solid color-mix(in oklab, var(--cream) 20%, transparent);
-  background: color-mix(in oklab, var(--cream) 5%, transparent);
-  &:hover { background: color-mix(in oklab, var(--cream) 12%, transparent); transform: translateY(-3px); }
-}
-@utility hero-halo {
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--clay) 55%, transparent);
-  filter: blur(90px);
+  color: var(--ink);
+  border: 1px solid color-mix(in oklab, var(--ink) 18%, transparent);
+  background: color-mix(in oklab, var(--background) 45%, transparent);
+  &:hover { background: var(--background); transform: translateY(-3px); }
 }
 @utility hero-phone {
-  border-color: color-mix(in oklab, var(--cream) 18%, transparent);
-  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 0 0 6px color-mix(in oklab, var(--cream) 6%, transparent);
+  border-color: color-mix(in oklab, var(--ink) 10%, transparent);
+  box-shadow: 0 24px 48px -28px rgba(36, 30, 26, 0.35);
 }
 @utility hero-label {
   margin-bottom: 0.75rem;
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  color: color-mix(in oklab, var(--cream) 55%, transparent);
+  letter-spacing: 0.14em;
+  color: color-mix(in oklab, var(--ink) 55%, transparent);
 }
 @utility marquee-mask {
   mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
@@ -618,5 +587,5 @@
 }
 @keyframes marquee { to { transform: translateX(calc(-50% - 1.25rem)); } }
 @media (prefers-reduced-motion: reduce) {
-  .hero-aurora, .hero-shine, .marquee-track { animation: none !important; }
+  .marquee-track { animation: none !important; }
 }

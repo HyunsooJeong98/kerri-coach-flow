@@ -213,8 +213,8 @@ function StickyMobileCTA() {
   }, []);
   if (hide) return null;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 bg-background/95 p-4 backdrop-blur-md md:hidden">
-      <button type="button" onClick={() => scrollTo("install")} className="btn-base btn-primary w-full">
+    <div className="fixed inset-x-0 bottom-0 z-40 bg-background/95 px-4 py-3 backdrop-blur-md md:hidden">
+      <button type="button" onClick={() => scrollTo("install")} className="btn-base btn-primary !min-h-[54px] w-full !shadow-none">
         코치앱 설치하기
       </button>
     </div>
