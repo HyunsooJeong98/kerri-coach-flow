@@ -16,7 +16,3 @@
 - [x] Review existing traffic/click measurement and report app-conversion and Core Web Vitals limitations before publication; details recorded in SEO_REVIEW.md.
 - [x] Replace the coach-app push-notification photo (02) with the supplied lock-screen alert screenshot and keep it readable next to the payment photo.
 - [x] Reword the 02 copy to match the notification-arrival photo.
-- [x] Create a mobile-friendly coach contribution form with optional academy introduction, photo previews, explicit publication consent, and validation.
-- [ ] Enable actual contribution receipt and photo storage — blocked by disabled Lovable Cloud.
-- [x] Renew the homepage using Oncourt's bold sports presentation, preserving KERRI branding, actual app screens, pricing, policies and links.
-- [x] Verify renewed homepage navigation, downloads, FAQ, images and mobile/desktop layouts.

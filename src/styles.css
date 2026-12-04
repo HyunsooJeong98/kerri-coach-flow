@@ -35,26 +35,18 @@
   --color-clay-dark: var(--clay-dark);
   --color-ink: var(--ink);
   --color-charcoal: var(--charcoal);
-  --font-sans:
-    "Pretendard", "Pretendard Variable", ui-sans-serif, system-ui, -apple-system,
-    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  --color-sport-dark: var(--sport-dark);
-  --color-sport-light: var(--sport-light);
-  --color-sport-muted: var(--sport-muted);
-  --color-sport-line: var(--sport-line);
-  --color-sport-clay: var(--sport-clay);
-  --color-sport-green: var(--sport-green);
+  --font-sans: "Pretendard", "Pretendard Variable", ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 }
 
 :root {
   --radius: 1rem;
-  --background: oklch(0.993 0.003 80); /* near-white */
-  --foreground: oklch(0.24 0.015 45); /* charcoal ink */
+  --background: oklch(0.993 0.003 80);         /* near-white */
+  --foreground: oklch(0.24 0.015 45);          /* charcoal ink */
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.24 0.015 45);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.24 0.015 45);
-  --primary: oklch(0.615 0.125 40); /* terracotta */
+  --primary: oklch(0.615 0.125 40);            /* terracotta */
   --primary-foreground: oklch(0.995 0.005 80);
   --secondary: oklch(0.965 0.008 75);
   --secondary-foreground: oklch(0.24 0.015 45);
@@ -67,29 +59,15 @@
   --border: oklch(0.915 0.008 70);
   --input: oklch(0.915 0.008 70);
   --ring: oklch(0.615 0.125 40);
-  --cream: #f8f4ee;
-  --clay: #c0755a;
-  --clay-dark: #a55e45;
-  --ink: #241e1a;
-  --charcoal: #332c27;
+  --cream: #F8F4EE;
+  --clay: #C0755A;
+  --clay-dark: #A55E45;
+  --ink: #241E1A;
+  --charcoal: #332C27;
 
   --shadow-soft: 0 8px 24px -16px rgba(36, 30, 26, 0.12);
   --shadow-lift: 0 2px 4px rgba(36, 30, 26, 0.04), 0 28px 60px -28px rgba(36, 30, 26, 0.22);
-  --shadow-device:
-    0 52px 120px -44px rgba(36, 30, 26, 0.55), 0 12px 32px -14px rgba(36, 30, 26, 0.22),
-    0 2px 4px rgba(36, 30, 26, 0.06);
-  --sport-dark: #101c17;
-  --sport-light: #faf9f5;
-  --sport-muted: #b8c4bc;
-  --sport-line: #304138;
-  --sport-clay: #e8a58a;
-  --sport-green: #dce7df;
-  --sport-hero-shade: linear-gradient(
-    90deg,
-    rgba(11, 23, 17, 0.9),
-    rgba(11, 23, 17, 0.45) 60%,
-    rgba(11, 23, 17, 0.18)
-  );
+  --shadow-device: 0 52px 120px -44px rgba(36, 30, 26, 0.55), 0 12px 32px -14px rgba(36, 30, 26, 0.22), 0 2px 4px rgba(36, 30, 26, 0.06);
 }
 
 @layer base {
@@ -115,10 +93,7 @@
     word-break: keep-all;
     overflow-wrap: break-word;
   }
-  h1,
-  h2,
-  h3,
-  h4 {
+  h1, h2, h3, h4 {
     letter-spacing: -0.035em;
     text-wrap: balance;
   }
@@ -149,9 +124,7 @@
 @utility body-1 {
   font-size: 1rem;
   line-height: 1.7;
-  @media (width >= 64rem) {
-    font-size: 1.125rem;
-  }
+  @media (width >= 64rem) { font-size: 1.125rem; }
 }
 
 @utility body-2 {
@@ -185,6 +158,7 @@
   letter-spacing: -0.035em;
 }
 
+
 /* ── Surfaces ─────────────────────────────────────────────── */
 
 @utility surface {
@@ -192,10 +166,7 @@
   border: 1px solid color-mix(in oklab, var(--color-border) 75%, transparent);
   border-radius: 1.25rem;
   box-shadow: var(--shadow-soft);
-  transition:
-    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
 }
 
 @utility surface-hover {
@@ -227,16 +198,8 @@
 
 @utility warm-glow {
   background-image:
-    radial-gradient(
-      1100px 620px at 78% -12%,
-      color-mix(in oklab, var(--clay) 18%, transparent),
-      transparent 62%
-    ),
-    radial-gradient(
-      760px 520px at -8% 18%,
-      color-mix(in oklab, var(--clay) 9%, transparent),
-      transparent 60%
-    ),
+    radial-gradient(1100px 620px at 78% -12%, color-mix(in oklab, var(--clay) 18%, transparent), transparent 62%),
+    radial-gradient(760px 520px at -8% 18%, color-mix(in oklab, var(--clay) 9%, transparent), transparent 60%),
     linear-gradient(180deg, color-mix(in oklab, var(--cream) 70%, transparent), transparent 55%);
 }
 
@@ -253,16 +216,8 @@
     inset: 0;
     filter: blur(56px);
     background-image:
-      radial-gradient(
-        ellipse 70% 90% at 50% 48%,
-        color-mix(in oklab, var(--clay) 32%, transparent),
-        transparent 70%
-      ),
-      radial-gradient(
-        ellipse 50% 60% at 60% 72%,
-        color-mix(in oklab, var(--clay) 18%, transparent),
-        transparent 60%
-      );
+      radial-gradient(ellipse 70% 90% at 50% 48%, color-mix(in oklab, var(--clay) 32%, transparent), transparent 70%),
+      radial-gradient(ellipse 50% 60% at 60% 72%, color-mix(in oklab, var(--clay) 18%, transparent), transparent 60%);
     opacity: 0.85;
   }
   &::after {
@@ -284,12 +239,7 @@
     border-radius: inherit;
     pointer-events: none;
     z-index: 30;
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.13) 0%,
-      rgba(255, 255, 255, 0) 30%,
-      rgba(255, 255, 255, 0) 100%
-    );
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 100%);
   }
 }
 
@@ -318,10 +268,7 @@
   font-weight: 600;
   font-size: 1rem;
   letter-spacing: -0.015em;
-  transition:
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.25s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
 }
 
 @utility btn-primary {
@@ -388,20 +335,17 @@
 @utility lead {
   font-size: 1rem;
   line-height: 1.7;
-  @media (width >= 64rem) {
-    font-size: 1.125rem;
-  }
+  @media (width >= 64rem) { font-size: 1.125rem; }
   color: color-mix(in oklab, var(--color-foreground) 72%, transparent);
 }
+
 
 /* ── Motion ───────────────────────────────────────────────── */
 
 @utility reveal {
   opacity: 0;
   transform: translateY(8px);
-  transition:
-    opacity 0.4s ease-out,
-    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.4s ease-out, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @utility reveal-in {
@@ -414,126 +358,59 @@
 }
 
 @keyframes sectionFade {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes installPulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(192, 117, 90, 0);
-  }
-  50% {
-    box-shadow: 0 0 0 14px rgba(192, 117, 90, 0.16);
-  }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(192, 117, 90, 0); }
+  50% { box-shadow: 0 0 0 14px rgba(192, 117, 90, 0.16); }
 }
 
 @keyframes deviceFloat {
-  0%,
-  100% {
-    transform: translateY(-6px);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
+  0%, 100% { transform: translateY(-6px); }
+  50% { transform: translateY(-12px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-  .section-fade,
-  .device-float {
-    animation: none !important;
-  }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .section-fade, .device-float { animation: none !important; }
 }
 
 @keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* 회원앱 페이지: 코치앱 → 회원앱 레슨 기록 전달 (진입 시 1회) */
 @keyframes recordTravel {
-  0% {
-    left: 0%;
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    left: 100%;
-    opacity: 0;
-  }
+  0% { left: 0%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
 }
 @keyframes recordTravelY {
-  0% {
-    top: 0%;
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    top: 100%;
-    opacity: 0;
-  }
+  0% { top: 0%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
 }
 @utility record-travel {
-  .reveal-in & {
-    animation: recordTravel 1.6s cubic-bezier(0.45, 0, 0.25, 1) 0.4s 2 both;
-  }
+  .reveal-in & { animation: recordTravel 1.6s cubic-bezier(0.45, 0, 0.25, 1) 0.4s 2 both; }
 }
 @utility record-travel-y {
-  .reveal-in & {
-    animation: recordTravelY 1.6s cubic-bezier(0.45, 0, 0.25, 1) 0.4s 2 both;
-  }
+  .reveal-in & { animation: recordTravelY 1.6s cubic-bezier(0.45, 0, 0.25, 1) 0.4s 2 both; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .record-travel,
-  .record-travel-y {
-    animation: none !important;
-    opacity: 0 !important;
-  }
+  .record-travel, .record-travel-y { animation: none !important; opacity: 0 !important; }
 }
 
 /* 홈: 코치앱에서 회원앱으로 한 번만 이어지는 연결 표시 */
 @keyframes homeRecordTravel {
-  from {
-    opacity: 0;
-    transform: translate(-18px, -50%);
-  }
-  35% {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    transform: translate(18px, -50%);
-  }
+  from { opacity: 0; transform: translate(-18px, -50%); }
+  35% { opacity: 1; }
+  to { opacity: 0; transform: translate(18px, -50%); }
 }
 @utility home-connection-dot {
   top: 50%;
@@ -543,78 +420,5 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-connection-dot {
-    animation: none !important;
-    opacity: 0 !important;
-  }
-}
-
-/* Homepage-only sports editorial presentation; other pages keep their styling. */
-.home-renewed,
-.home-renewed * {
-  letter-spacing: 0;
-}
-.home-renewed .display-2 {
-  font-size: 2rem;
-  line-height: 1.25;
-}
-.home-renewed .hero-display {
-  font-size: 2.5rem;
-  line-height: 1.12;
-}
-.home-renewed .eyebrow {
-  font-size: 0.8125rem;
-}
-.home-renewed .cream-band {
-  background: var(--sport-green);
-}
-.home-renewed .cream-band::after {
-  display: none;
-}
-.home-renewed .home-hero {
-  position: relative;
-  isolation: isolate;
-}
-.home-renewed .home-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--sport-hero-shade);
-}
-.home-renewed .home-hero-photo {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  object-position: 62% center;
-  z-index: -2;
-}
-.home-renewed .home-shot {
-  border-radius: 8px;
-  box-shadow: var(--shadow-soft);
-}
-.home-renewed .home-feature-title {
-  font-size: 1.875rem;
-  line-height: 1.3;
-}
-@media (min-width: 640px) {
-  .home-renewed .hero-display {
-    font-size: 3.5rem;
-  }
-  .home-renewed .display-2 {
-    font-size: 2.5rem;
-  }
-}
-@media (min-width: 1024px) {
-  .home-renewed .hero-display {
-    font-size: 4.5rem;
-  }
-  .home-renewed .display-2 {
-    font-size: 3rem;
-  }
-  .home-renewed .home-feature-title {
-    font-size: 2.5rem;
-  }
+  .home-connection-dot { animation: none !important; opacity: 0 !important; }
 }

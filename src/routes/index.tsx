@@ -6,16 +6,17 @@ import appPayment from "@/assets/app-payment-ledger.png.asset.json";
 import scheduleWeekly from "@/assets/schedule-weekly.png.asset.json";
 import appReportSummary from "@/assets/app-report-summary.png.asset.json";
 import appReportPlan from "@/assets/app-report-plan.png.asset.json";
-import court from "@/assets/kerri-court.webp.asset.json";
-import appNotify from "@/assets/app-notify-alerts.png.asset.json";
-import { Button } from "@/components/ui/button";
-import { HomeNav } from "@/components/landing/home/HomeNav";
 import memberAppIcon from "@/assets/member-app-icon.png.asset.json";
 import { ContactLink } from "@/components/landing/ContactLink";
-import { COACH_APP_URL, COACH_PLAY_URL, StoreBadges } from "@/components/landing/download";
+import {
+  COACH_APP_URL,
+  COACH_PLAY_URL,
+  StoreBadges,
+} from "@/components/landing/download";
 import {
   Container,
   Footer,
+  Nav,
   Reveal,
   Section,
   SectionHead,
@@ -56,74 +57,41 @@ export const Route = createFileRoute("/")({
 
 function Hero() {
   return (
-    <section id="top" className="home-hero bg-sport-dark text-sport-light">
-      <img
-        src={court.url}
-        alt="초록색 코트와 테라코타색 바닥, 네트가 놓인 테니스 코트"
-        fetchPriority="high"
-        className="home-hero-photo"
-      />
-      <Container className="py-8 sm:py-16 lg:py-20">
-        <div className="max-w-3xl">
-          <p className="flex items-center gap-2 text-sm font-semibold text-sport-muted">
-            <span className="h-2 w-2 bg-sport-clay" />
-            스포츠 강사를 위한 AI 레슨·회원 관리앱
-          </p>
-          <h1 className="hero-display mt-4 sm:mt-6 break-keep">
-            <span className="block">레슨부터 회원 관리까지,</span>
-            <span className="mt-2 block text-sport-clay">케리 KERRI</span>
-          </h1>
-          <p className="mt-4 max-w-xl text-base leading-[1.8] text-sport-light/85 sm:text-lg">
-            회원이 알아보는 좋은 강사의 차이
-            <br />
-            레슨 기록부터 회원·일정·결제 관리까지
-            <br className="sm:hidden" /> 코칭에 집중할 수 있도록 케리가 함께해요
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Button asChild className="h-12 px-4 text-sm sm:px-6 sm:text-base">
-              <Link to="/download">
-                무료로 시작하기
-                <ArrowRight />
-              </Link>
-            </Button>
-            <Button
-              variant="outline"
-              className="h-12 border-sport-light/40 bg-transparent px-4 text-sm sm:px-5 sm:text-base text-sport-light hover:bg-sport-light hover:text-sport-dark"
-              onClick={() => scrollTo("features")}
-            >
-              기능 살펴보기
-              <ArrowRight />
-            </Button>
-          </div>
-          <div className="mt-6 flex gap-6 border-t border-sport-light/25 pt-5 sm:gap-10">
-            {[
-              ["14일", "무료 체험"],
-              ["AI", "개인 맞춤 레슨 기록"],
-              ["한곳에서", "회원·일정·결제 관리"],
-            ].map(([value, label]) => (
-              <div key={label}>
-                <p className="text-xl font-bold sm:text-2xl">{value}</p>
-                <p className="mt-1 text-xs text-sport-muted sm:text-sm">{label}</p>
-              </div>
-            ))}
-          </div>
+    <section id="top" className="bg-background">
+      <Container className="flex flex-col items-center py-16 text-center sm:py-20 lg:py-24">
+        <p className="text-sm font-semibold text-foreground/65">스포츠 강사를 위한 AI 레슨·회원 관리앱</p>
+        <h1 className="hero-display mt-6 break-keep">
+          <span className="block">회원이 알아보는</span>
+          <span className="block text-primary">좋은 강사의 차이</span>
+        </h1>
+        <p className="lead mt-6 max-w-[36ch] break-keep">
+          레슨 기록부터 회원·일정·결제 관리까지
+          <br />
+          코칭에 집중할 수 있도록 케리가 함께해요
+        </p>
+        <div className="mt-9 flex w-full flex-col justify-center gap-3 min-[420px]:w-auto min-[420px]:flex-row">
+          <Link to="/download" className="btn-base btn-primary">
+            무료로 시작하기
+          </Link>
+          <button type="button" onClick={() => scrollTo("features")} className="btn-base btn-ghost">
+            기능 살펴보기
+            <ArrowRight size={17} />
+          </button>
         </div>
       </Container>
-      <div className="border-t border-sport-light/20 bg-sport-dark/70">
-        <Container className="flex flex-wrap items-center gap-x-7 gap-y-2 py-4 text-xs sm:text-sm">
-          <span className="font-semibold text-sport-clay">코칭에 집중하는 하루</span>
-          <span>레슨 기록</span>
-          <span className="text-sport-muted">/</span>
-          <span>회원 관리</span>
-          <span className="text-sport-muted">/</span>
-          <span>일정·횟수·결제</span>
-        </Container>
-      </div>
     </section>
   );
 }
 
-function Shot({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+function Shot({
+  src,
+  alt,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
   return (
     <img
       src={src}
@@ -133,226 +101,171 @@ function Shot({ src, alt, className = "" }: { src: string; alt: string; classNam
       width={884}
       height={1920}
       style={{ aspectRatio: "884 / 1920", height: "auto" }}
-      className={`home-shot block w-full border border-foreground/10 bg-card ${className}`}
+      className={`block w-full rounded-[1.25rem] border border-foreground/10 bg-card shadow-[var(--shadow-soft)] ${className}`}
     />
   );
 }
 
-const COACH_FEATURES = [
-  {
-    category: "AI 레슨 기록",
-    title: "레슨이 끝나면,\n성장이 남습니다",
-    description:
-      "레슨의 핵심 내용부터 교정 포인트와 다음 목표까지. 코치가 검토한 개인 맞춤 기록을 회원에게 전달하세요.",
-    src: appReportSummary.url,
-    alt: "케리 AI 레슨 기록: 오늘 레슨 요약, 이전 레슨 대비 변화, 오늘 잘한 점",
-  },
-  {
-    category: "회원·일정 관리",
-    title: "오늘의 레슨부터,\n다음 일정까지",
-    description:
-      "회원별 남은 횟수와 한 주의 일정을 한눈에. 흩어져 있던 레슨 운영을 한곳에서 간편하게 관리하세요.",
-    src: scheduleWeekly.url,
-    alt: "케리 주간 일정 화면: 시간대별 회원 레슨 일정",
-  },
-  {
-    category: "횟수·결제 관리",
-    title: "납부 내역도,\n빠짐없이 한눈에",
-    description:
-      "월간 매출부터 회원별 납부 내역과 미납 현황까지. 복잡했던 결제 관리를 더 명확하게 확인하세요.",
-    src: appPayment.url,
-    alt: "케리 결제 화면: 월간 매출과 회원별 납부, 미납 현황",
-  },
-] as const;
+function FeatureHeading({
+  number,
+  category,
+  title,
+  description,
+}: {
+  number: string;
+  category: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div>
+      <p className="text-sm font-bold tracking-[0.12em] text-primary">{number} · {category}</p>
+      <h3 className="mt-4 break-keep text-[clamp(1.55rem,1.2rem+1.5vw,2.35rem)] font-bold leading-[1.35] tracking-tight">
+        {title}
+      </h3>
+      <p className="mt-4 max-w-[34ch] break-keep leading-[1.75] text-muted-foreground">{description}</p>
+    </div>
+  );
+}
 
 function Features() {
-  const [active, setActive] = useState(0);
-  const feature = COACH_FEATURES[active] ?? COACH_FEATURES[0];
+  const operationShots = [
+    {
+      src: appHome.url,
+      alt: "KERRI 코치앱 홈 화면. 전체 회원 수와 오늘 예정된 레슨, 회원별 남은 횟수를 확인할 수 있습니다.",
+      label: "회원·레슨 현황",
+    },
+    {
+      src: scheduleWeekly.url,
+      alt: "KERRI 코치앱 주간 스케줄 화면. 한 주의 레슨 일정과 회원 이름이 시간대별로 정리되어 있습니다.",
+      label: "일정 관리",
+    },
+    {
+      src: appPayment.url,
+      alt: "KERRI 코치앱 결제 화면. 월간 매출과 회원별 납부 내역, 미납 현황을 확인할 수 있습니다.",
+      label: "횟수·결제 관리",
+    },
+  ];
+
   return (
-    <>
-      <Section id="features">
-        <Container>
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-            <SectionHead
-              eyebrow="KERRI COACH"
-              title={
-                <>
-                  코칭에 필요한 건 다 있고,
-                  <br />
-                  복잡한 건 덜어냈어요
-                </>
-              }
+    <Section id="features" tone="cream">
+      <Container>
+        <SectionHead
+          eyebrow="핵심 기능"
+          title={<>코칭의 전문성부터<br />회원과의 연결까지</>}
+          body="복잡한 설명 대신 실제 앱 화면으로 확인하세요"
+          center
+        />
+
+        <Reveal className="mt-12 border-t border-border/70 pt-12 lg:mt-16 lg:pt-16">
+          <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+            <FeatureHeading
+              number="01"
+              category="코칭의 전문성"
+              title="개인 맞춤 AI 레슨 기록"
+              description="레슨의 핵심 내용부터 교정 포인트와 다음 목표까지. 코치가 검토한 기록을 회원에게 전달하세요."
             />
-            <p className="max-w-xs text-base leading-relaxed text-muted-foreground">
-              레슨은 더 전문적으로
-              <br />
-              회원 관리는 더 간편하게
-            </p>
-          </div>
-          <div
-            role="tablist"
-            aria-label="코치앱 핵심 기능"
-            className="mt-9 grid grid-cols-3 border-b border-border"
-          >
-            {COACH_FEATURES.map((item, index) => (
-              <Button
-                key={item.category}
-                variant="ghost"
-                role="tab"
-                id={`feature-tab-${index}`}
-                aria-selected={index === active}
-                aria-controls="feature-panel"
-                onClick={() => setActive(index)}
-                className={`h-auto min-h-16 flex-col gap-1 whitespace-normal rounded-none border-b-2 px-2 py-3 text-sm sm:flex-row sm:gap-3 sm:text-base ${active === index ? "border-primary text-primary bg-secondary" : "border-transparent text-muted-foreground"}`}
-              >
-                <span className="text-xs">0{index + 1}</span>
-                {item.category}
-              </Button>
-            ))}
-          </div>
-          <div
-            id="feature-panel"
-            role="tabpanel"
-            aria-labelledby={`feature-tab-${active}`}
-            className="grid items-center gap-8 py-10 lg:grid-cols-2 lg:gap-20 lg:py-14"
-          >
-            <div>
-              <p className="text-sm font-semibold text-primary">{feature.category}</p>
-              <h3 className="home-feature-title mt-4 whitespace-pre-line font-bold">
-                {feature.title}
-              </h3>
-              <p className="mt-5 max-w-md text-base leading-[1.8] text-muted-foreground">
-                {feature.description}
-              </p>
-              <Button asChild variant="link" className="mt-5 h-12 px-0 text-base">
-                <Link to="/download">
-                  코치앱 시작하기
-                  <ArrowRight />
-                </Link>
-              </Button>
+            <div className="relative mx-auto w-[88%] max-w-[480px] pb-[12%]">
+              <div className="w-[76%]">
+                <Shot
+                  src={appReportSummary.url}
+                  alt="KERRI AI 레슨 기록 상단. 오늘 레슨 요약, 이전 레슨 대비 변화, 오늘 잘한 점이 표시되어 있습니다."
+                />
+              </div>
+              <div className="absolute bottom-0 right-0 w-[62%]">
+                <Shot
+                  src={appReportPlan.url}
+                  alt="KERRI AI 레슨 기록 하단. 교정 포인트, 개인 맞춤 연습 플랜, 다음 레슨 목표가 표시되어 있습니다."
+                />
+              </div>
             </div>
-            <div className="flex min-h-[440px] items-center justify-center gap-4 rounded-lg bg-sport-green px-5 py-8 sm:min-h-[560px] sm:gap-5">
-              <figure className="w-[58%] max-w-[230px]">
-                <Shot src={feature.src} alt={feature.alt} />
-              </figure>
-              {active === 0 && (
-                <figure className="w-[36%] max-w-[160px] self-end">
-                  <Shot
-                    src={appReportPlan.url}
-                    alt="AI 레슨 기록 하단: 개인 맞춤 연습 플랜과 다음 레슨 목표"
-                  />
+          </div>
+        </Reveal>
+
+        <Reveal className="mt-16 border-t border-border/70 pt-12 lg:mt-20 lg:pt-16">
+          <div className="grid items-center gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+            <FeatureHeading
+              number="02"
+              category="체계적인 회원 관리"
+              title="회원·일정·횟수·결제 관리"
+              description="복잡했던 레슨 운영을 한곳에서 간편하게. 오늘 레슨과 회원별 관리 내역을 한눈에 확인하세요."
+            />
+            <div className="-mx-[clamp(1.125rem,4.5vw,2.5rem)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[clamp(1.125rem,4.5vw,2.5rem)] pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:grid lg:grid-cols-3 lg:items-center lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
+              {operationShots.map((shot, index) => (
+                <figure key={shot.label} className={`m-0 w-[64vw] max-w-[270px] flex-none snap-center lg:w-auto lg:max-w-none ${index === 1 ? "lg:-translate-y-3" : ""}`}>
+                  <Shot src={shot.src} alt={shot.alt} />
+                  <figcaption className="mt-3 text-center text-sm font-medium text-muted-foreground">{shot.label}</figcaption>
                 </figure>
-              )}
-              {active === 1 && (
-                <figure className="w-[36%] max-w-[160px] self-end">
-                  <Shot src={appHome.url} alt="코치앱 홈 화면: 회원 현황과 오늘 예정된 레슨" />
-                </figure>
-              )}
+              ))}
             </div>
           </div>
-        </Container>
-      </Section>
-      <Section id="notifications" className="bg-sport-dark text-sport-light">
-        <Container>
-          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-            <div>
-              <p className="text-sm font-semibold text-sport-clay">놓치지 않는 레슨 운영</p>
-              <h2 className="display-2 mt-4">
-                필요한 알림을
-                <br />
-                제때 받아보세요
-              </h2>
-              <p className="mt-5 max-w-md leading-[1.8] text-sport-muted">
-                레슨 일정, 남은 횟수, 회원 문의가 한 화면에
-              </p>
-              <ul className="mt-8 divide-y divide-sport-line">
-                {[
-                  "다가오는 레슨 일정",
-                  "회원별 남은 레슨 횟수",
-                  "새로운 상담 문의와 회원 메시지",
-                ].map((text, index) => (
-                  <li key={text} className="flex gap-4 py-5">
-                    <span className="text-sm text-sport-clay">0{index + 1}</span>
-                    <span className="font-medium">{text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <figure className="mx-auto w-[74%] max-w-[300px]">
-              <Shot
-                src={appNotify.url}
-                alt="실제 케리 앱 푸시 알림: 레슨권 잔여 횟수, 보강 신청, 새 상담 문의, 회원 메시지, 레슨 일정 알림"
+        </Reveal>
+
+        <Reveal className="mt-14 border-t border-border/70 pt-10 lg:mt-16">
+          <div className="flex flex-col items-start gap-7 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-5">
+              <img
+                src={memberAppIcon.url}
+                alt="케리 회원앱 아이콘"
+                width={64}
+                height={64}
+                loading="lazy"
+                className="h-16 w-16 shrink-0 rounded-[1.1rem]"
               />
-            </figure>
+              <FeatureHeading number="03" category="회원과의 연결" title="케리 회원앱" description="레슨이 끝난 이후에도 이어지는 코칭 경험" />
+            </div>
+            <Link to="/member" className="inline-flex min-h-12 shrink-0 items-center gap-2 font-semibold text-primary hover:underline hover:underline-offset-4">
+              회원앱 기능 자세히 보기 <ArrowRight size={18} />
+            </Link>
           </div>
-        </Container>
-      </Section>
-    </>
+        </Reveal>
+      </Container>
+    </Section>
   );
 }
 
 function Connection() {
   return (
-    <Section id="connection" tone="cream">
+    <Section id="connection">
       <Container>
-        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-          <div>
-            <p className="text-sm font-semibold text-primary">KERRI COACH → KERRI MEMBER</p>
-            <h2 className="display-2 mt-4">
-              좋은 코칭은
-              <br />
-              레슨이 끝나도
-              <br />
-              이어지니까
-            </h2>
-            <p className="mt-6 max-w-md leading-[1.8] text-muted-foreground">
-              코치가 남긴 레슨 기록부터 회원의 성장까지
-              <br />
-              케리로 연결되는 새로운 레슨 경험
-            </p>
-            <ol className="mt-8 space-y-5">
-              {[
-                "코치가 레슨 기록을 확인하고",
-                "회원에게 전달하면",
-                "다음 레슨을 위한 성장 기록으로",
-              ].map((step, index) => (
-                <li key={step} className="flex gap-4">
-                  <span className="text-sm font-semibold text-primary">0{index + 1}</span>
-                  {step}
-                </li>
-              ))}
-            </ol>
-            <Button variant="link" asChild className="mt-7 h-12 px-0 text-base">
-              <Link to="/member">
-                회원앱 살펴보기
-                <ArrowRight />
-              </Link>
-            </Button>
-          </div>
-          <div className="flex items-center justify-center gap-4">
-            <figure className="w-[55%] max-w-[230px]">
+        <SectionHead
+          eyebrow="코치앱과 회원앱"
+          title={<>좋은 코칭은<br />레슨이 끝나도 이어지니까</>}
+          body={<>코치가 남긴 레슨 기록부터 회원의 성장까지<br />케리로 연결되는 새로운 레슨 경험</>}
+          center
+        />
+        <Reveal className="mt-12 lg:mt-16">
+          <div className="mx-auto grid max-w-4xl items-center gap-8 sm:grid-cols-[1fr_auto_1fr] sm:gap-5">
+            <div className="mx-auto w-[min(68vw,280px)] sm:w-full">
               <Shot
                 src={appReportPlan.url}
-                alt="코치가 검토한 교정 포인트, 개인 맞춤 연습 플랜과 다음 레슨 목표"
+                alt="코치앱의 실제 레슨 기록 화면. 교정 포인트와 연습 플랜, 다음 레슨 목표가 정리되어 있습니다."
               />
-            </figure>
-            <div className="flex w-[40%] flex-col items-center text-center">
-              <ArrowRight className="mb-6 text-primary" />
-              <img
-                src={memberAppIcon.url}
-                alt="케리 회원앱 아이콘"
-                width={72}
-                height={72}
-                loading="lazy"
-                className="size-18 rounded-lg"
-              />
-              <h3 className="mt-4 text-lg font-bold">케리 회원앱</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                전달받은 레슨 기록과 성장을 언제든 다시 확인해요
-              </p>
+              <p className="mt-4 text-center text-sm font-semibold">코치가 확인한 레슨 기록</p>
+            </div>
+            <div className="relative flex h-10 items-center justify-center text-primary sm:h-full sm:w-16">
+              <ArrowRight className="rotate-90 sm:rotate-0" size={26} strokeWidth={1.5} />
+              <span className="home-connection-dot absolute h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
+            </div>
+            <div className="mx-auto flex w-[min(82vw,320px)] flex-col items-center rounded-[1.5rem] border border-border bg-[var(--cream)] px-7 py-10 text-center sm:w-full">
+              <img src={memberAppIcon.url} alt="케리 회원앱 아이콘" width={72} height={72} loading="lazy" className="h-[4.5rem] w-[4.5rem] rounded-[1.2rem]" />
+              <h3 className="mt-5 text-xl font-bold">케리 회원앱</h3>
+              <p className="mt-3 break-keep leading-[1.75] text-muted-foreground">전달받은 레슨 기록과 성장을<br />언제든 다시 확인해요</p>
             </div>
           </div>
-        </div>
+          <ol className="mx-auto mt-12 grid max-w-3xl grid-cols-3 gap-2 border-y border-border py-6 text-center sm:gap-6">
+            {["레슨 기록", "회원에게 전달", "성장 기록"].map((step, index) => (
+              <li key={step} className="break-keep text-sm font-semibold sm:text-base">
+                <span className="mr-1.5 text-xs text-primary">0{index + 1}</span>{step}
+              </li>
+            ))}
+          </ol>
+          <div className="mt-7 text-center">
+            <Link to="/member" className="inline-flex min-h-12 items-center gap-2 font-semibold text-primary hover:underline hover:underline-offset-4">
+              회원앱 살펴보기 <ArrowRight size={18} />
+            </Link>
+          </div>
+        </Reveal>
       </Container>
     </Section>
   );
@@ -387,54 +300,34 @@ const PLANS = [
 
 function PricingSummary() {
   return (
-    <Section id="pricing">
+    <Section id="pricing" tone="cream">
       <Container>
         <SectionHead
           eyebrow="요금제"
-          title={
-            <>
-              필요한 만큼 선택하고
-              <br />
-              부담 없이 시작하세요
-            </>
-          }
-          body="Free부터 시작하거나, 유료 요금제를 14일 무료로 체험하세요"
+          title={<>필요한 만큼 선택하고<br />부담 없이 시작하세요</>}
+          body="기존 요금과 구독 정책은 그대로입니다"
           center
         />
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {PLANS.map((plan, index) => (
             <Reveal key={plan.name} delay={index * 60}>
-              <div
-                className={`flex h-full flex-col border-t-2 pt-7 ${plan.name === "Pro" ? "border-primary" : "border-foreground/15"}`}
-              >
+              <div className={`flex h-full flex-col border-t-2 pt-7 ${plan.name === "Pro" ? "border-primary" : "border-foreground/15"}`}>
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-lg font-bold">{plan.name}</h3>
-                  {plan.name === "Pro" && (
-                    <span className="text-xs font-bold text-primary">Pro</span>
-                  )}
+                  {plan.name === "Pro" && <span className="text-xs font-bold text-primary">가장 인기</span>}
                 </div>
-                <p className="mt-6 text-[2rem] font-extrabold">
-                  {plan.price}
-                  <span className="ml-1 text-sm font-medium text-muted-foreground">
-                    {plan.suffix}
-                  </span>
+                <p className="mt-6 text-[2rem] font-extrabold tracking-tight">
+                  {plan.price}<span className="ml-1 text-sm font-medium text-muted-foreground">{plan.suffix}</span>
                 </p>
                 <p className="mt-2 min-h-6 text-sm text-muted-foreground">{plan.note}</p>
                 <ul className="mt-7 space-y-3 border-t border-border/70 pt-6">
                   {plan.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex gap-2.5 break-keep text-[0.94rem] leading-[1.6] text-foreground/80"
-                    >
-                      <Check size={17} className="mt-0.5 shrink-0 text-primary" />
-                      {feature}
+                    <li key={feature} className="flex gap-2.5 break-keep text-[0.94rem] leading-[1.6] text-foreground/80">
+                      <Check size={17} className="mt-0.5 shrink-0 text-primary" />{feature}
                     </li>
                   ))}
                 </ul>
-                <Link
-                  to="/download"
-                  className={`mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-md border border-border px-4 text-base font-semibold ${plan.name === "Pro" ? "bg-primary text-primary-foreground" : "bg-card text-foreground"}`}
-                >
+                <Link to="/download" className={`btn-base mt-8 w-full ${plan.name === "Pro" ? "btn-primary" : "btn-ghost"}`}>
                   {plan.cta}
                 </Link>
               </div>
@@ -442,10 +335,7 @@ function PricingSummary() {
           ))}
         </div>
         <div className="mt-9 text-center">
-          <Link
-            to="/pricing"
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline hover:underline-offset-4"
-          >
+          <Link to="/pricing" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline hover:underline-offset-4">
             연간 요금과 전체 혜택 보기 <ArrowRight size={16} />
           </Link>
         </div>
@@ -493,25 +383,18 @@ function FAQ() {
               const isOpen = open === index;
               return (
                 <div key={item.q}>
-                  <Button
-                    variant="ghost"
+                  <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={`faq-answer-${index}`}
                     onClick={() => setOpen(isOpen ? null : index)}
-                    className="flex h-auto min-h-[4.5rem] w-full items-center justify-between gap-4 whitespace-normal rounded-none px-0 py-5 text-left text-base"
+                    className="flex min-h-[4.5rem] w-full items-center justify-between gap-4 py-5 text-left"
                   >
                     <span className="break-keep font-semibold leading-[1.5]">{item.q}</span>
-                    <ChevronDown
-                      size={19}
-                      className={`shrink-0 text-muted-foreground transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
-                    />
-                  </Button>
+                    <ChevronDown size={19} className={`shrink-0 text-muted-foreground transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
+                  </button>
                   {isOpen && (
-                    <p
-                      id={`faq-answer-${index}`}
-                      className="whitespace-pre-line break-keep pb-6 leading-[1.8] text-muted-foreground animate-[fadeUp_0.35s_ease-out_both]"
-                    >
+                    <p id={`faq-answer-${index}`} className="whitespace-pre-line break-keep pb-6 leading-[1.8] text-muted-foreground animate-[fadeUp_0.35s_ease-out_both]">
                       {item.a}
                     </p>
                   )}
@@ -521,9 +404,7 @@ function FAQ() {
           </div>
         </Reveal>
         <p className="mt-7 break-keep text-center text-sm leading-[1.8] text-muted-foreground">
-          더 궁금한 점이 있으신가요?{" "}
-          <ContactLink className="font-semibold text-primary">케리 카카오톡 채널</ContactLink>로
-          문의해주세요
+          더 궁금한 점이 있으신가요? <ContactLink className="font-semibold text-primary">케리 카카오톡 채널</ContactLink>로 문의해주세요
         </p>
       </div>
     </Section>
@@ -532,24 +413,17 @@ function FAQ() {
 
 function FinalCTA() {
   return (
-    <section id="install" className="bg-sport-dark py-16 text-sport-light sm:py-20 lg:py-24">
+    <section id="install" className="bg-primary py-16 text-primary-foreground sm:py-20 lg:py-24">
       <Container className="text-center">
         <Reveal>
-          <h2 className="mx-auto max-w-[24ch] break-keep display-2 font-extrabold">
-            좋은 강사의 차이를
-            <br />
-            케리와 함께 만들어보세요
+          <h2 className="mx-auto max-w-[24ch] break-keep text-[clamp(1.8rem,1.25rem+2.4vw,3.1rem)] font-extrabold leading-[1.3] tracking-tight">
+            좋은 강사의 차이를<br />케리와 함께 만들어보세요
           </h2>
-          <p className="mx-auto mt-5 break-keep text-lg leading-[1.75] text-sport-muted">
-            코칭은 더 전문적으로
-            <br />
-            레슨 관리는 더 간편하게
+          <p className="mx-auto mt-5 break-keep text-lg leading-[1.75] text-primary-foreground/80">
+            코칭은 더 전문적으로<br />레슨 관리는 더 간편하게
           </p>
-          <Link
-            to="/download"
-            className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-primary px-7 font-semibold text-primary-foreground"
-          >
-            무료로 시작하기 <ArrowRight size={18} />
+          <Link to="/download" className="btn-base btn-light mt-8">
+            묣료로 시작하기 <ArrowRight size={18} />
           </Link>
           <div className="mt-8 flex justify-center [&_img]:h-11">
             <StoreBadges appStoreUrl={COACH_APP_URL} playStoreUrl={COACH_PLAY_URL} />
@@ -565,27 +439,24 @@ function StickyMobileCTA() {
   useEffect(() => {
     const target = document.getElementById("install");
     if (!target) return;
-    const observer = new IntersectionObserver(
-      (entries) => setHide(entries[0]?.isIntersecting ?? false),
-      { threshold: 0.15 },
-    );
+    const observer = new IntersectionObserver((entries) => setHide(entries[0]?.isIntersecting ?? false), { threshold: 0.15 });
     observer.observe(target);
     return () => observer.disconnect();
   }, []);
   if (hide) return null;
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 bg-background/95 p-4 backdrop-blur-md md:hidden">
-      <Button type="button" onClick={() => scrollTo("install")} className="h-12 w-full text-base">
-        무료로 시작하기
-      </Button>
+      <button type="button" onClick={() => scrollTo("install")} className="btn-base btn-primary w-full">
+        묣료로 시작하기
+      </button>
     </div>
   );
 }
 
 function Landing() {
   return (
-    <div className="home-renewed min-h-screen overflow-x-clip bg-background pb-24 text-foreground md:pb-0">
-      <HomeNav />
+    <div className="min-h-screen overflow-x-clip bg-background pb-24 text-foreground md:pb-0">
+      <Nav />
       <main>
         <Hero />
         <Features />
