@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { getPublicCoachStories, getPublicPartnerAcademies } from "./editorial-content";
+import { COACH_STORIES, getPublicCoachStories, getPublicPartnerAcademies } from "./editorial-content";
 
 const story = {
   id: "story-1",
@@ -31,6 +31,13 @@ test("coach stories require both publication and consent", () => {
   expect(getPublicCoachStories([{ ...story, isPublished: false }])).toEqual([]);
   expect(getPublicCoachStories([{ ...story, hasPublicationConsent: false }])).toEqual([]);
   expect(getPublicCoachStories([story])).toHaveLength(1);
+});
+
+test("consented coach story remains hidden until a real photo is supplied", () => {
+  expect(getPublicCoachStories([{ ...story, imageUrl: "" }])).toEqual([]);
+  const submitted = COACH_STORIES.find((item) => item.id === "jeong-hyeonsu-neo-tennis");
+  expect(submitted?.hasPublicationConsent).toBe(true);
+  expect(getPublicCoachStories(COACH_STORIES)).toEqual([]);
 });
 
 test("homepage shows at most three coach stories in editorial order", () => {
