@@ -33,7 +33,6 @@ function EditorialDialog({
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previousOverflow;
-      dialog.close();
     };
   }, []);
 
@@ -105,7 +104,7 @@ export function CoachStories() {
                     alt={story.imageAlt}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+                    className={`h-full w-full ${story.imageFit === "contain" ? "object-contain p-3" : "object-cover"} transition-transform duration-500 group-hover:scale-[1.025]`}
                   />
                 </div>
                 <blockquote className="mt-6 break-keep text-[1.15rem] font-semibold leading-[1.6]">

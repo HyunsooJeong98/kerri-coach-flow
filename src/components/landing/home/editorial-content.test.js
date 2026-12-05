@@ -33,11 +33,14 @@ test("coach stories require both publication and consent", () => {
   expect(getPublicCoachStories([story])).toHaveLength(1);
 });
 
-test("consented coach story remains hidden until a real photo is supplied", () => {
+test("coach story without an image remains hidden", () => {
   expect(getPublicCoachStories([{ ...story, imageUrl: "" }])).toEqual([]);
+});
+
+test("approved coach testimonial is public with a real KERRI product image", () => {
   const submitted = COACH_STORIES.find((item) => item.id === "jeong-hyeonsu-neo-tennis");
   expect(submitted?.hasPublicationConsent).toBe(true);
-  expect(getPublicCoachStories(COACH_STORIES)).toEqual([]);
+  expect(getPublicCoachStories(COACH_STORIES).map((item) => item.id)).toContain("jeong-hyeonsu-neo-tennis");
 });
 
 test("homepage shows at most three coach stories in editorial order", () => {

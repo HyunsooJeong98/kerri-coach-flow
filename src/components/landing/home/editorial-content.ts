@@ -1,3 +1,5 @@
+import appReportSummary from "@/assets/app-report-summary.png.asset.json";
+
 export type CoachStory = {
   id: string;
   name: string;
@@ -6,6 +8,7 @@ export type CoachStory = {
   interview: string;
   imageUrl: string;
   imageAlt: string;
+  imageFit?: "contain" | "cover";
   profileImageUrl?: string;
   videoUrl?: string;
   publicProfileUrl?: string;
@@ -43,10 +46,11 @@ export const COACH_STORIES: CoachStory[] = [
     academy: "네오 테니스",
     quote: "레슨이 끝나고 회원들에게 따로 피드백을 보내주는 게 생각보다 번거로웠는데, 케리를 사용하면서 그 부담이 많이 줄었습니다.",
     interview: "레슨이 끝나고 회원들에게 따로 피드백을 보내주는 게 생각보다 번거로웠는데, 케리를 사용하면서 그 부담이 많이 줄었습니다. 지난 레슨 내용을 확인하고 다음 수업을 준비할 수 있다는 점도 좋았습니다. 회원들에게 조금 더 체계적인 코칭을 제공할 수 있는 것 같습니다",
-    imageUrl: "",
-    imageAlt: "",
+    imageUrl: appReportSummary.url,
+    imageAlt: "KERRI 앱의 실제 AI 레슨 기록 화면 — 코치 인물 사진이 아닌 제품 화면",
+    imageFit: "contain",
     order: 1,
-    isPublished: false,
+    isPublished: true,
     hasPublicationConsent: true,
   },
 ];

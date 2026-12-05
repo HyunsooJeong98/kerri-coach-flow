@@ -1,6 +1,7 @@
 # Tasks
 - [x] Record the supplied coach testimonial, publication consent and corrected coach identity.
-- [ ] Publish the coach testimonial after the user supplies the real coaching photo (waiting for photo).
+- [x] Show the approved coach testimonial with an existing real KERRI product screenshot, as requested instead of waiting for a coaching photo.
+- [x] Verify testimonial display and interview on desktop/mobile and request live homepage publication (deployment queued).
 - [x] Rebuild the homepage around the supplied compact premium sports-tech brief while preserving existing links and policies.
 - [x] Add consent-gated, data-driven coach story and verified partner sections that stay hidden until real content is supplied.
 - [x] Verify homepage interactions, links, layout at 360/390/430px and desktop, and run focused publication-rule tests.
