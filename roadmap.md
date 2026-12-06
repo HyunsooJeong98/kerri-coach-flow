@@ -1,4 +1,7 @@
 # Tasks
+- [x] Add a coach testimonial submission page with identity, affiliation, testimonial, coaching/profile photos and explicit publication consent.
+- [ ] Apply the prepared table, RLS, cleanup function and private photo bucket to the existing KERRI Supabase. Blocked: SUPABASE_ACCESS_TOKEN is not available; setup SQL is in db/coach-story-submissions.sql.
+- [x] Add an accessible entry point from the coach stories section and verify desktop/mobile submission, validation, tests and build output.
 - [x] Record the supplied coach testimonial, publication consent and corrected coach identity.
 - [x] Show the approved coach testimonial with an existing real KERRI product screenshot, as requested instead of waiting for a coaching photo.
 - [x] Verify testimonial display and interview on desktop/mobile and request live homepage publication (deployment queued).
