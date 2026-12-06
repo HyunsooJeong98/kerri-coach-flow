@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { COACH_STORIES, getPublicCoachStories, getPublicPartnerAcademies } from "./editorial-content";
+import { getPublicCoachStories, getPublicPartnerAcademies } from "./editorial-content";
 
 const story = {
   id: "story-1",
@@ -31,16 +31,6 @@ test("coach stories require both publication and consent", () => {
   expect(getPublicCoachStories([{ ...story, isPublished: false }])).toEqual([]);
   expect(getPublicCoachStories([{ ...story, hasPublicationConsent: false }])).toEqual([]);
   expect(getPublicCoachStories([story])).toHaveLength(1);
-});
-
-test("coach story without an image remains hidden", () => {
-  expect(getPublicCoachStories([{ ...story, imageUrl: "" }])).toEqual([]);
-});
-
-test("approved coach testimonial is public with a real KERRI product image", () => {
-  const submitted = COACH_STORIES.find((item) => item.id === "jeong-hyeonsu-neo-tennis");
-  expect(submitted?.hasPublicationConsent).toBe(true);
-  expect(getPublicCoachStories(COACH_STORIES).map((item) => item.id)).toContain("jeong-hyeonsu-neo-tennis");
 });
 
 test("homepage shows at most three coach stories in editorial order", () => {

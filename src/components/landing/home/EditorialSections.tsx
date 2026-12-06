@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, MapPin, X } from "lucide-react";
+import { ArrowUpRight, MapPin, X } from "lucide-react";
 import { Container, Reveal, Section, SectionHead } from "@/components/landing/shared";
 import {
   COACH_STORIES,
@@ -34,6 +33,7 @@ function EditorialDialog({
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previousOverflow;
+      dialog.close();
     };
   }, []);
 
@@ -90,11 +90,6 @@ export function CoachStories() {
           title={<>현장에서 만난<br />케리의 이야기</>}
           body="더 나은 레슨을 고민하는 코치들의 이야기"
         />
-        <Reveal className="mt-7">
-          <Link to="/coach-story-submit" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-primary/25 bg-card px-5 text-sm font-semibold text-primary transition-colors hover:bg-accent">
-            케리 사용 후기 남기기 <ArrowRight size={17} />
-          </Link>
-        </Reveal>
         <div className={`${swipeCards} mt-10`}>
           {stories.map((story, index) => (
             <Reveal key={story.id} delay={index * 70} className={swipeCard}>
@@ -110,7 +105,7 @@ export function CoachStories() {
                     alt={story.imageAlt}
                     loading="lazy"
                     decoding="async"
-                    className={`h-full w-full ${story.imageFit === "contain" ? "object-contain p-3" : "object-cover"} transition-transform duration-500 group-hover:scale-[1.025]`}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
                   />
                 </div>
                 <blockquote className="mt-6 break-keep text-[1.15rem] font-semibold leading-[1.6]">
