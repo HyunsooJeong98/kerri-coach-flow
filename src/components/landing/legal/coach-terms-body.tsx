@@ -578,7 +578,7 @@ export function CoachTermsBody() {
               hyunsoo@kerri.co.kr
             </a>
           </P>
-          <P>전화번호: 010-4322-9970</P>
+          <P>전화번호: 050-6977-9970</P>
           <P>상담시간: 평일 오전 9 시부터 오후 6 시까지(토요일·일요일 및 공휴일 제외)</P>
         </Body>
 

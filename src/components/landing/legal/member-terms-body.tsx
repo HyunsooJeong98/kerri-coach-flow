@@ -211,7 +211,7 @@ export function MemberTermsBody() {
             hyunsoo@kerri.co.kr
           </a>
         </P>
-        <P>전화번호: 010-4322-9970</P>
+        <P>전화번호: 050-6977-9970</P>
       </Body>
     </>
   );
