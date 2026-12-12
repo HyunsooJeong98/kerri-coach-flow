@@ -181,19 +181,19 @@ function FAQ() {
 
 function FinalCTA() {
   return (
-    <section id="install" className="cta-clay relative overflow-hidden py-24 sm:py-28 lg:py-32">
-      <Container className="text-center">
-        <Reveal>
-          <h2 className="mx-auto max-w-[24ch] break-keep text-[clamp(1.8rem,1.25rem+2.4vw,3.1rem)] font-extrabold leading-[1.3] tracking-tight text-cream">
+    <section id="install" className="cta-clay relative isolate overflow-hidden py-[clamp(4.5rem,8vw,7rem)]">
+      <Container className="relative z-10 text-center">
+        <Reveal className="mx-auto flex max-w-3xl flex-col items-center">
+          <h2 className="max-w-[24ch] break-keep text-[clamp(1.875rem,1.35rem+2.2vw,3.25rem)] font-extrabold leading-[1.28] tracking-[-0.04em] text-cream">
             좋은 강사의 차이를<br />케리와 함께 만들어보세요
           </h2>
-          <p className="mx-auto mt-5 break-keep text-lg leading-[1.75] text-cream/90">
+          <p className="mt-5 break-keep text-[clamp(1rem,0.95rem+0.25vw,1.125rem)] leading-[1.75] text-cream/90 sm:mt-6">
             코칭은 더 전문적으로<br />레슨 관리는 더 간편하게
           </p>
-          <Link to="/download" className="btn-base btn-light mt-8">
+          <Link to="/download" className="btn-base final-cta-button mt-8 sm:mt-9">
             코치앱 설치하기 <ArrowRight size={18} />
           </Link>
-          <div className="mt-8 inline-flex rounded-[1.25rem] bg-cream px-5 py-3 [&_img]:h-11">
+          <div className="final-cta-badges mt-7 sm:mt-8">
             <StoreBadges appStoreUrl={COACH_APP_URL} playStoreUrl={COACH_PLAY_URL} />
           </div>
         </Reveal>

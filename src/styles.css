@@ -477,11 +477,106 @@
   box-shadow: var(--shadow-soft);
 }
 @utility cta-clay {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background-color: var(--clay);
   background-image:
-    radial-gradient(55% 75% at 12% 0%, color-mix(in oklab, var(--clay-dark) 55%, transparent), transparent 72%),
-    radial-gradient(45% 65% at 92% 100%, color-mix(in oklab, var(--clay-dark) 45%, transparent), transparent 70%);
+    radial-gradient(70% 90% at 50% -20%, color-mix(in oklab, var(--cream) 18%, transparent), transparent 68%),
+    radial-gradient(55% 85% at 0% 10%, color-mix(in oklab, var(--clay-dark) 44%, transparent), transparent 74%),
+    radial-gradient(50% 80% at 100% 100%, color-mix(in oklab, var(--clay-dark) 40%, transparent), transparent 72%),
+    linear-gradient(135deg, color-mix(in oklab, var(--clay) 96%, var(--cream)), var(--clay));
   color: var(--cream);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    width: clamp(24rem, 48vw, 48rem);
+    aspect-ratio: 1.35;
+    border: 1px solid color-mix(in oklab, var(--cream) 15%, transparent);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 clamp(2rem, 4vw, 4rem) color-mix(in oklab, var(--cream) 3%, transparent),
+      0 0 0 clamp(5rem, 9vw, 9rem) color-mix(in oklab, var(--cream) 2%, transparent);
+  }
+
+  &::before {
+    top: -62%;
+    left: -12%;
+    transform: rotate(-18deg);
+  }
+
+  &::after {
+    right: -12%;
+    bottom: -66%;
+    transform: rotate(22deg);
+  }
+}
+
+@utility final-cta-button {
+  min-height: 3.5rem;
+  border-radius: 1rem;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--cream) 80%, transparent) inset,
+    0 14px 32px -16px color-mix(in oklab, var(--ink) 58%, transparent);
+
+  & svg {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    background: color-mix(in oklab, var(--cream) 92%, var(--background));
+    box-shadow:
+      0 1px 0 color-mix(in oklab, var(--cream) 80%, transparent) inset,
+      0 20px 38px -16px color-mix(in oklab, var(--ink) 55%, transparent);
+  }
+
+  &:hover svg {
+    transform: translateX(3px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 4px;
+  }
+}
+
+@utility final-cta-badges {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--cream) 22%, transparent);
+  border-radius: 1.125rem;
+  background: color-mix(in oklab, var(--cream) 11%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--cream) 12%, transparent);
+  backdrop-filter: blur(16px);
+
+  & > div {
+    width: 100%;
+    justify-content: center;
+    gap: 0.625rem;
+  }
+
+  & a {
+    flex: 0 0 auto;
+    height: 2.75rem;
+    border-radius: 0.625rem;
+  }
+
+  & img {
+    width: auto;
+    max-width: none;
+    height: 2.75rem;
+  }
 }
 @utility sand-panel {
   background-image: linear-gradient(
