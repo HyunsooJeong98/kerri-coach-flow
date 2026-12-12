@@ -7,6 +7,7 @@ import { COACH_APP_URL, COACH_PLAY_URL, StoreBadges } from "@/components/landing
 import { Container, Footer, Nav, Reveal, Section, SectionHead, scrollTo } from "@/components/landing/shared";
 import { CoachStories, PartnerAcademies } from "@/components/landing/home/EditorialSections";
 import { AiRecord, CoachDay, Connection, Hero, Operations } from "@/components/landing/home/PremiumSections";
+import { ServiceNews } from "@/components/landing/home/ServiceNews";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -68,18 +69,16 @@ const PLANS = [
 
 function PricingSummary() {
   return (
-    <Section id="pricing" className="py-20 sm:py-24 lg:py-28">
+    <Section id="pricing" className="premium-section pricing-section">
       <Container>
         <SectionHead
           eyebrow="요금제"
           title={<>필요한 만큼 선택하고<br />부담 없이 시작하세요</>}
-          body="기존 요금과 구독 정책은 그대로입니다"
-          center
         />
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="pricing-grid">
           {PLANS.map((plan, index) => (
             <Reveal key={plan.name} delay={index * 60}>
-              <div className={`flex h-full flex-col p-7 transition-transform duration-300 hover:-translate-y-1 ${plan.name === "Pro" ? "glow-card rounded-2xl border border-transparent bg-card" : "sand-panel"}`}>
+              <div className={`pricing-plan ${plan.name === "Pro" ? "pricing-featured" : ""}`}>
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-lg font-bold">{plan.name}</h3>
                   {plan.name === "Pro" && <span className="text-xs font-bold text-primary">가장 인기</span>}
@@ -87,7 +86,7 @@ function PricingSummary() {
                 <p className="mt-6 text-[2rem] font-extrabold tracking-tight">
                   {plan.price}<span className="ml-1 text-sm font-medium text-muted-foreground">{plan.suffix}</span>
                 </p>
-                <p className="mt-2 min-h-6 text-sm text-muted-foreground">{plan.note}</p>
+                <p className="pricing-note">{plan.note}</p>
                 <ul className="mt-7 space-y-3 border-t border-border/70 pt-6">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex gap-2.5 break-keep text-[0.94rem] leading-[1.6] text-foreground/80">
@@ -95,14 +94,14 @@ function PricingSummary() {
                     </li>
                   ))}
                 </ul>
-                <Link to="/download" className={`btn-base mt-8 w-full ${plan.name === "Pro" ? "btn-primary" : "btn-ghost"}`}>
+                <Link to="/download" className={`btn-base pricing-button ${plan.name === "Pro" ? "btn-primary" : "btn-ghost"}`}>
                   {plan.cta}
                 </Link>
               </div>
             </Reveal>
           ))}
         </div>
-        <div className="mt-9 text-center">
+        <div className="mt-7">
           <Link to="/pricing" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline hover:underline-offset-4">
             연간 요금과 전체 혜택 보기 <ArrowRight size={16} />
           </Link>
@@ -142,10 +141,13 @@ const FAQS = [
 function FAQ() {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <Section id="faq" className="py-20 sm:py-24 lg:py-28">
-      <div className="mx-auto w-full max-w-3xl px-[clamp(1.125rem,4.5vw,2.5rem)]">
-        <SectionHead eyebrow="도움말" title="자주 묻는 질문" center />
-        <Reveal className="mt-9 border-y border-border">
+    <Section id="faq" className="premium-section">
+      <Container className="faq-grid">
+        <div><SectionHead eyebrow="도움말" title="자주 묻는 질문" />
+        <p className="mt-7 break-keep text-sm leading-[1.8] text-muted-foreground">
+          더 궁금한 점이 있으신가요?<br /><ContactLink className="font-semibold text-primary">케리 카카오톡 채널</ContactLink>로 문의해주세요
+        </p></div>
+        <Reveal className="border-y border-border">
           <div className="divide-y divide-border">
             {FAQS.map((item, index) => {
               const isOpen = open === index;
@@ -171,30 +173,31 @@ function FAQ() {
             })}
           </div>
         </Reveal>
-        <p className="mt-7 break-keep text-center text-sm leading-[1.8] text-muted-foreground">
-          더 궁금한 점이 있으신가요? <ContactLink className="font-semibold text-primary">케리 카카오톡 채널</ContactLink>로 문의해주세요
-        </p>
-      </div>
+      </Container>
     </Section>
   );
 }
 
 function FinalCTA() {
   return (
-    <section id="install" className="cta-clay relative isolate overflow-hidden py-[clamp(4.5rem,8vw,7rem)]">
-      <Container className="relative z-10 text-center">
-        <Reveal className="mx-auto flex max-w-3xl flex-col items-center">
+    <section id="install" className="premium-install">
+      <Container>
+        <Reveal className="install-grid">
+          <div>
           <h2 className="max-w-[24ch] break-keep text-[clamp(1.875rem,1.35rem+2.2vw,3.25rem)] font-extrabold leading-[1.28] tracking-[-0.04em] text-cream">
             좋은 강사의 차이를<br />케리와 함께 만들어보세요
           </h2>
           <p className="mt-5 break-keep text-[clamp(1rem,0.95rem+0.25vw,1.125rem)] leading-[1.75] text-cream/90 sm:mt-6">
             코칭은 더 전문적으로<br />레슨 관리는 더 간편하게
           </p>
-          <Link to="/download" className="btn-base final-cta-button mt-8 sm:mt-9">
+          </div>
+          <div className="install-actions">
+          <Link to="/download" className="btn-base final-cta-button">
             코치앱 설치하기 <ArrowRight size={18} />
           </Link>
-          <div className="final-cta-badges mt-7 sm:mt-8">
+          <div className="install-badges">
             <StoreBadges appStoreUrl={COACH_APP_URL} playStoreUrl={COACH_PLAY_URL} />
+          </div>
           </div>
         </Reveal>
       </Container>
@@ -224,7 +227,7 @@ function StickyMobileCTA() {
 function Landing() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen overflow-x-clip bg-background pb-24 text-foreground md:pb-0">
+      <div className="kerri-home min-h-screen bg-background pb-24 text-foreground md:pb-0">
         <Nav />
         <main>
           <Hero />
@@ -234,11 +237,12 @@ function Landing() {
           <Connection />
           <CoachStories />
           <PartnerAcademies />
+          <ServiceNews />
           <PricingSummary />
           <FAQ />
           <FinalCTA />
         </main>
-        <Footer />
+        <Footer corporate />
         <StickyMobileCTA />
       </div>
     </MotionConfig>

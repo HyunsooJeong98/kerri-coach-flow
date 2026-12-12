@@ -694,3 +694,154 @@
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none !important; }
 }
+
+/* Homepage — restrained editorial product system. Other pages keep their styling. */
+.kerri-home {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.26 0 0);
+  --cream: oklch(0.959 0.012 70);
+  --ink: oklch(0.26 0 0);
+  --muted-foreground: oklch(0.51 0.008 60);
+  --border: oklch(0.9 0.008 70);
+}
+.kerri-home .premium-section { padding-block: clamp(3.5rem, 6vw, 6rem); }
+.kerri-home main > section + section { border-top: 1px solid var(--border); }
+.kerri-home .display-2 { font-size: clamp(1.8rem, 2.5vw + .5rem, 2.9rem); font-weight: 700; line-height: 1.25; letter-spacing: -.045em; }
+.kerri-home .eyebrow { letter-spacing: .02em; font-size: .8rem; }
+.kerri-home .btn-base { min-height: 3.25rem; border-radius: .4rem; padding-inline: 1.5rem; font-size: .94rem; box-shadow: none; }
+.kerri-home .btn-base:hover { transform: none; box-shadow: none; }
+.kerri-home .btn-primary:hover { background: var(--clay-dark); }
+.kerri-home header { background: var(--background); border-bottom: 1px solid var(--border); }
+.kerri-home header nav { gap: clamp(1rem, 2vw, 2rem); }
+.kerri-home .brand-wordmark { background: none; color: var(--ink); }
+.kerri-home .brand-mark { box-shadow: none; }
+.kerri-home .brand-halo { display: none; }
+.kerri-home .premium-hero { padding-block: clamp(2.75rem, 5vw, 5rem); }
+.kerri-home .hero-grid { display: grid; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+.kerri-home .premium-title { margin-top: 1.5rem; font-size: clamp(2.05rem, 3.55vw + .25rem, 3.6rem); font-weight: 750; line-height: 1.2; letter-spacing: -.055em; }
+.kerri-home .premium-title span { display: block; }
+.kerri-home .hero-description { margin-top: 1.5rem; color: var(--muted-foreground); font-size: clamp(.95rem, 1.3vw, 1.1rem); line-height: 1.85; }
+.kerri-home .hero-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
+.kerri-home .hero-showcase { background: var(--sand); padding: clamp(1.25rem, 3vw, 2.75rem); border-radius: .5rem; }
+.kerri-home .hero-showcase figure { max-width: 300px; margin-inline: auto; }
+.kerri-home .showcase-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-bottom: .8rem; font-size: .7rem; font-weight: 600; color: var(--muted-foreground); }
+.kerri-home .product-capture { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: .45rem; background: var(--card); }
+.kerri-home .section-intro { display: grid; gap: 1.5rem; align-items: end; }
+.kerri-home .workflow-list { display: grid; gap: 1.75rem; margin-top: 2.75rem; }
+.kerri-home .workflow-list li { position: relative; display: grid; grid-template-columns: 2rem minmax(0,1fr); gap: 1.25rem; }
+.kerri-home .workflow-list li:not(:last-child)::after { content: ""; position: absolute; top: 2rem; left: 1rem; height: calc(100% + 1.75rem - 2rem); width: 1px; background: var(--border); }
+.kerri-home .workflow-number { position: relative; z-index: 1; display: grid; place-items: center; width: 2rem; height: 2rem; color: var(--clay); border: 1px solid var(--border); background: var(--background); font-size: .7rem; font-weight: 700; }
+.kerri-home .workflow-label { color: var(--clay); font-size: .75rem; font-weight: 600; }
+.kerri-home .workflow-list h3 { margin-top: .5rem; font-size: 1rem; line-height: 1.5; font-weight: 650; }
+.kerri-home .workflow-body { color: var(--muted-foreground); font-size: .875rem; line-height: 1.75; margin-top: .6rem; }
+.kerri-home .report-section { background: var(--cream); }
+.kerri-home .report-showcase { display: grid; gap: 2.75rem; margin-top: 2.75rem; align-items: center; }
+.kerri-home .report-visual { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: clamp(.75rem, 2vw, 1.5rem); max-width: 540px; }
+.kerri-home .report-visual figure { min-width: 0; }
+.kerri-home .report-visual figure:nth-child(2) { margin-top: 2.5rem; }
+.kerri-home .report-content { min-width: 0; }
+.kerri-home .report-flow { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 1rem; border-block: 1px solid var(--border); }
+.kerri-home .report-flow li { display: flex; align-items: center; gap: .5rem; padding: .8rem 0; font-size: .8rem; font-weight: 600; }
+.kerri-home .report-flow li span { color: var(--clay); font-size: .7rem; }
+.kerri-home .report-items-heading { margin-top: 2rem; font-size: 1.1rem; font-weight: 650; }
+.kerri-home .report-items { margin-top: .75rem; }
+.kerri-home .report-items > div { display: grid; grid-template-columns: 7rem minmax(0,1fr); gap: .75rem; padding: .85rem 0; border-bottom: 1px solid var(--border); font-size: .85rem; line-height: 1.65; }
+.kerri-home .report-items dt { font-weight: 600; }
+.kerri-home .report-items dd { color: var(--muted-foreground); }
+.kerri-home .report-delivery { display: flex; gap: .75rem; align-items: center; margin-top: 1.5rem; font-size: .85rem; font-weight: 500; }
+.kerri-home .report-delivery img { border-radius: .5rem; }
+.kerri-home .operations-grid { display: grid; gap: 2rem; margin-top: 2.75rem; align-items: start; }
+.kerri-home .operations-visual { padding: 1.5rem; background: var(--cream); border-radius: .5rem; }
+.kerri-home .operations-caption { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: 1.25rem; }
+.kerri-home .operations-capture { width: min(100%,260px); margin-inline: auto; }
+.kerri-home .operations-controls { min-width: 0; }
+.kerri-home .operation-choice { display: grid; grid-template-columns: 1.5rem minmax(0,1fr) 1.125rem; gap: .8rem; width: 100%; text-align: left; padding: 1.1rem .5rem; border-bottom: 1px solid var(--border); align-items: start; transition: background .2s; }
+.kerri-home .operation-choice:first-child { border-top: 1px solid var(--border); }
+.kerri-home .operation-choice.is-active { background: color-mix(in oklab, var(--cream) 70%, var(--background)); }
+.kerri-home .operation-number { font-size: .7rem; color: var(--muted-foreground); padding-top: .25rem; }
+.kerri-home .operation-title { display: block; font-size: 1.03rem; font-weight: 600; }
+.kerri-home .operation-choice.is-active .operation-title, .kerri-home .operation-choice.is-active .operation-number, .kerri-home .operation-choice.is-active svg { color: var(--clay-dark); }
+.kerri-home .operation-choice svg { color: var(--muted-foreground); margin-top: .2rem; }
+.kerri-home .operation-body { display: block; margin-top: .4rem; font-size: .85rem; line-height: 1.7; color: var(--muted-foreground); }
+.kerri-home .operation-details { margin-top: 1.25rem; min-height: 2.75rem; }
+.kerri-home .schedule-switch { display: flex; gap: .5rem; }
+.kerri-home .schedule-switch button { min-height: 2.75rem; padding-inline: 1.25rem; border: 1px solid var(--border); border-radius: .3rem; font-size: .85rem; }
+.kerri-home .schedule-switch button[aria-pressed="true"] { background: var(--clay); border-color: var(--clay); color: var(--primary-foreground); }
+.kerri-home .renewal-button { display: flex; width: 100%; min-height: 2.75rem; justify-content: space-between; align-items: center; color: var(--clay-dark); font-size: .85rem; font-weight: 600; }
+.kerri-home .connection-section { background: var(--cream); }
+.kerri-home .connection-grid { display: grid; gap: 2.5rem; align-items: center; }
+.kerri-home .connection-visual { min-width: 0; padding-block: 1.5rem; }
+.kerri-home .connected-apps { display: grid; grid-template-columns: minmax(0,1fr) 2.5rem minmax(0,1fr); align-items: center; text-align: center; }
+.kerri-home .connected-apps img { width: clamp(3.5rem, 6vw, 4.75rem); height: auto; margin-inline: auto; border-radius: .9rem; }
+.kerri-home .connected-apps h3 { font-size: .95rem; font-weight: 600; margin-top: 1rem; }
+.kerri-home .connected-apps p { font-size: .75rem; color: var(--muted-foreground); margin-top: .4rem; }
+.kerri-home .connection-line { display: flex; color: var(--clay); justify-content: center; }
+.kerri-home .connection-shared { display: flex; align-items: center; justify-content: center; gap: .7rem; padding-block: 1rem; margin: 1.75rem 0 .75rem; border-block: 1px solid var(--border); font-size: .85rem; }
+.kerri-home .connection-shared span { color: var(--clay); }
+.kerri-home .pricing-grid { display: grid; margin-top: 2.5rem; border: 1px solid var(--border); }
+.kerri-home .pricing-grid > div:not(:last-child) { border-bottom: 1px solid var(--border); }
+.kerri-home .pricing-plan { display: flex; flex-direction: column; height: 100%; padding: clamp(1.25rem, 2.5vw, 2rem); }
+.kerri-home .pricing-featured { background: var(--cream); }
+.kerri-home .pricing-note { margin-top: .5rem; min-height: 2.8rem; color: var(--muted-foreground); font-size: .85rem; line-height: 1.65; }
+.kerri-home .pricing-button { margin-top: auto; width: 100%; }
+.kerri-home .pricing-plan ul { margin-bottom: 2rem; }
+.kerri-home .faq-grid { display: grid; gap: 2rem; }
+.kerri-home .premium-install { background: var(--clay); color: var(--cream); padding-block: clamp(2.75rem,5vw,4.5rem); }
+.kerri-home .install-grid { display: grid; gap: 2rem; align-items: center; }
+.kerri-home .install-grid h2 { font-weight: 700; font-size: clamp(1.65rem,2.8vw,2.7rem); }
+.kerri-home .install-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.kerri-home .final-cta-button { box-shadow: none; border-radius: .4rem; background: var(--background); }
+.kerri-home .install-badges { max-width: 100%; }
+.kerri-home .install-badges > div { gap: .6rem; }
+.kerri-home .install-badges a { height: 2.5rem; box-shadow: none; border-radius: .3rem; }
+.kerri-home .install-badges img { width: auto; height: 2.5rem; max-width: 100%; object-fit: contain; }
+.kerri-home .corporate-footer { background: var(--background); padding-block: 2.5rem 1.5rem; }
+.kerri-home .corporate-footer-grid { display: grid; gap: 2rem; }
+.kerri-home .footer-wordmark { font-size: 1.65rem; font-weight: 800; letter-spacing: -.05em; }
+.kerri-home .company-details, .kerri-home .company-policies { font-size: .8rem; color: var(--muted-foreground); line-height: 1.8; }
+.kerri-home .corporate-footer h3 { margin-bottom: .75rem; color: var(--foreground); font-size: .85rem; font-weight: 600; }
+.kerri-home .company-details p + p, .kerri-home .company-policies li + li { margin-top: .3rem; }
+.kerri-home .corporate-footer a:hover { color: var(--clay-dark); }
+.kerri-home .footer-copyright { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: .7rem; color: var(--muted-foreground); }
+.kerri-home button:focus-visible, .kerri-home a:focus-visible { outline: 2px solid var(--clay-dark); outline-offset: 4px; }
+.kerri-home .premium-install a:focus-visible { outline-color: var(--cream); }
+@media (min-width: 768px) {
+  .kerri-home .hero-grid { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); }
+  .kerri-home .section-intro { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .kerri-home .workflow-list { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 1.2rem; }
+  .kerri-home .workflow-list li { display: block; }
+  .kerri-home .workflow-list li:not(:last-child)::after { top: 1rem; left: 2rem; height: 1px; width: calc(100% + 1.2rem - 2rem); }
+  .kerri-home .workflow-label { margin-top: 1.25rem; }
+  .kerri-home .workflow-list h3 { font-size: .9rem; }
+  .kerri-home .workflow-body { font-size: .8rem; }
+  .kerri-home .report-showcase { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: clamp(2rem, 4vw, 4rem); }
+  .kerri-home .operations-grid { grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); gap: clamp(2rem,5vw,5rem); }
+  .kerri-home .connection-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .kerri-home .pricing-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .kerri-home .pricing-grid > div:not(:last-child) { border-bottom: 0; border-right: 1px solid var(--border); }
+  .kerri-home .pricing-plan li { min-height: 3rem; }
+  .kerri-home .install-grid { grid-template-columns: minmax(0,1fr) minmax(0,.7fr); gap: 3rem; }
+  .kerri-home .install-actions { align-items: flex-end; }
+  .kerri-home .corporate-footer-grid { grid-template-columns: .7fr 1.3fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .kerri-home .faq-grid { grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: 4rem; }
+}
+@media (max-width: 767px) {
+  .kerri-home .hero-showcase { margin-top: .5rem; }
+  .kerri-home .hero-showcase figure { max-width: 260px; }
+  .kerri-home .hero-actions { flex-direction: column; }
+  .kerri-home .report-visual { max-width: 450px; margin-inline: auto; }
+  .kerri-home .operations-controls { order: -1; }
+  .kerri-home .operations-visual { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kerri-home *, .kerri-home *::before, .kerri-home *::after { animation: none !important; transition: none !important; }
+}
+.kerri-home .max-w-6xl { max-width: 1280px; }
+.kerri-home .service-news-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: 2rem; margin-top: 2rem; }
+.kerri-home .service-news-list > section { border-top: 1px solid var(--border); padding-top: 1.25rem; }
+@media (min-width: 768px) { .kerri-home .hero-showcase figure { max-width: 220px; } }
+/* Official Play badge has 29px transparent top/bottom space in its 250px canvas. */
+.kerri-home .install-badges a[href*="play.google.com"] { overflow: hidden; }
+.kerri-home .install-badges a[href*="play.google.com"] img { height: calc(2.5rem * 250 / 192); max-width: none; margin-top: calc(-2.5rem * 29 / 192); }

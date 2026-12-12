@@ -340,7 +340,36 @@ export function Nav() {
 
 /* ── Footer ────────────────────────────────────────────────── */
 
-export function Footer() {
+export function Footer({ corporate = false }: { corporate?: boolean }) {
+  if (corporate) return (
+    <footer className="corporate-footer">
+      <Container className="corporate-footer-grid">
+        <div>
+          <Link to="/" className="footer-wordmark" aria-label="케리 홈페이지">KERRI</Link>
+          <p className="mt-2 text-sm text-muted-foreground">스마트 코칭 플랫폼</p>
+        </div>
+        <div className="company-details">
+          <h3>회사 정보</h3>
+          <p>회사명 · 케리</p><p>대표자 · 정현수</p>
+          <p>사업자등록번호 · 214-20-87491</p>
+          <p>통신판매업 신고번호 · 제2026-서울양천-1007호</p>
+          <p>사업장 주소 · 서울 강서구 허준로 91</p>
+          <p>전화번호 · <a href="tel:05069779970">050-6977-9970</a></p>
+          <p>고객문의 · <ContactLink /></p>
+        </div>
+        <div className="company-policies">
+          <h3>정책 및 안내</h3>
+          <ul>
+            <li><Link to="/terms" search={{ service: "coach" }}>이용약관</Link></li>
+            <li><Link to="/privacy" search={{ service: "coach" }}>개인정보처리방침</Link></li>
+            <li><Link to="/refund-policy">유료서비스·구독·환불정책</Link></li>
+            <li><Link to="/account-deletion">계정 및 데이터 삭제 요청</Link></li>
+          </ul>
+        </div>
+      </Container>
+      <Container><p className="footer-copyright">© {new Date().getFullYear()} KERRI (케리). All rights reserved.</p></Container>
+    </footer>
+  );
   return (
     <footer className="border-t border-border/30 bg-background py-8 sm:py-10">
       <Container className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">

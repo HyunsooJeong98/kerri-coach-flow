@@ -1,22 +1,6 @@
-# Tasks
-- [x] Rebuild the homepage around the supplied compact premium sports-tech brief while preserving existing links and policies.
-- [x] Add consent-gated, data-driven coach story and verified partner sections that stay hidden until real content is supplied.
-- [x] Verify homepage interactions, links, layout at 360/390/430px and desktop, and run focused publication-rule tests.
-- [x] Unify customer-support links with the existing KERRI Kakao channel chat; preserve verbatim legal documents and coach lesson inquiries.
-- [x] Verify support navigation and mobile/desktop presentation; the external Kakao chat URL returns 200 and opens in a new tab, but sending a message requires Kakao access.
-- [x] Restyle the value list and comparison area using the supplied editorial brief.
-- [x] Verify both areas at 360px, 390px, 430px and desktop, preserving install actions.
-- [x] Reuse the terms layout for /privacy without changing the terms content or appearance.
-- [x] Publish the supplied privacy text verbatim and connect the footer and contact links.
-- [x] Verify desktop/mobile text, navigation, and absence of the fixed install button.
-- [x] Separate coach/member terms and privacy using URL-backed selectors; user designated the existing v1.2 terms and v1.0 privacy as the coach documents.
-- [x] Verify all four legal documents verbatim, direct links, refresh/back, top-of-page switching, copy selection and mobile/desktop layout.
-- [x] Update homepage SEO metadata without changing visible content, styling or actions.
-- [x] Verify rendered metadata, readable service HTML, existing sitemap/robots and desktop/mobile presentation.
-- [x] Review existing traffic/click measurement and report app-conversion and Core Web Vitals limitations before publication; details recorded in SEO_REVIEW.md.
-- [x] Replace the coach-app push-notification photo (02) with the supplied lock-screen alert screenshot and keep it readable next to the payment photo.
-- [x] Reword the 02 copy to match the notification-arrival photo.
-- [x] Rebuild the homepage with a screenshot-led premium hero and staggered entrance.
-- [x] Add the responsive five-step coach-day scroll story and AI report sequence.
-- [x] Create interactive operations and coach-to-member connection sections using verified content only.
-- [x] Verify mobile/desktop layouts, reduced motion, links, tests and build output.
+# Current tasks
+- [x] Renew homepage layout into four restrained product-visual groups, preserving copy, prices, policies and links.
+- [x] Replace the long coach-day screenshot story with a compact connected five-step workflow.
+- [x] Unify operations into one selectable real screen; retain schedule modes and renewal details.
+- [x] Refine pricing, FAQ, installation area and grouped corporate footer; keep unverified editorial content hidden.
+- [x] Verify all 11 requested widths, laptop 125% zoom, reduced motion, interactions, eight focused tests and build checks.

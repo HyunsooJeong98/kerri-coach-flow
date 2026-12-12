@@ -16,3 +16,6 @@
 - Keep page-specific SEO metadata and canonical links in leaf route heads; root owns only shared defaults to prevent inherited page identity and duplicate canonicals.
 - Customer-support entry points reuse ContactLink and the shared contact URL so destinations remain consistent without changing verbatim legal documents or coach lesson inquiries.
 - Member page (/member) app screenshots are registered in src/components/landing/member/screens.ts; a null src renders a visible "이미지 교체 예정" placeholder, so no fake app UI is ever drawn and swapping in real captures is a one-line change.
+- Homepage renewal styles are scoped to `.kerri-home`; shared shell variants are opt-in to preserve other pages.
+- Homepage product sections live in `PremiumSections.tsx`; operations render one selected real capture and coach-day uses a single compact workflow across breakpoints to avoid duplicate layouts.
+- Service news is supplied through `service-news.ts` and rendered only when verified, published and consented; empty collections render nothing to avoid invented credibility content.
