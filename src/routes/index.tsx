@@ -144,7 +144,7 @@ function FAQ() {
   return (
     <Section id="faq" className="py-20 sm:py-24 lg:py-28">
       <div className="mx-auto w-full max-w-3xl px-[clamp(1.125rem,4.5vw,2.5rem)]">
-        <SectionHead eyebrow="FAQ" title="자주 묻는 질문" center />
+        <SectionHead eyebrow="도움말" title="자주 묻는 질문" center />
         <Reveal className="mt-9 border-y border-border">
           <div className="divide-y divide-border">
             {FAQS.map((item, index) => {

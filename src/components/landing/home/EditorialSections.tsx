@@ -86,7 +86,7 @@ export function CoachStories() {
     <Section id="coach-stories">
       <Container>
         <SectionHead
-          eyebrow="COACH STORIES"
+          eyebrow="코치 후기"
           title={<>현장에서 만난<br />케리의 이야기</>}
           body="더 나은 레슨을 고민하는 코치들의 이야기"
         />
@@ -122,7 +122,7 @@ export function CoachStories() {
       </Container>
       {selected && (
         <EditorialDialog title={`${selected.name} 코치 인터뷰`} onClose={() => setSelected(null)}>
-          <p className="eyebrow">COACH STORY</p>
+          <p className="eyebrow">코치 후기</p>
           <h3 className="mt-4 pr-10 text-2xl font-bold">{selected.name} 코치</h3>
           <p className="mt-2 text-muted-foreground">{selected.academy}</p>
           <p className="mt-7 whitespace-pre-line break-keep leading-[1.9] text-foreground/80">{selected.interview}</p>
@@ -147,7 +147,7 @@ export function PartnerAcademies() {
     <Section id="partners" tone="cream">
       <Container>
         <SectionHead
-          eyebrow="KERRI PARTNERS"
+          eyebrow="케리 파트너"
           title={<>더 나은 레슨을<br />함께 만들어가는 공간</>}
           body="케리와 함께하는 테니스 아카데미를 만나보세요"
         />
@@ -171,7 +171,7 @@ export function PartnerAcademies() {
                 </div>
                 <div className="mt-5 flex items-center gap-3">
                   {academy.logoUrl && <img src={academy.logoUrl} alt="" className="h-9 w-9 rounded-lg object-contain" loading="lazy" />}
-                  <span className="text-xs font-bold tracking-[0.12em] text-primary">KERRI PARTNER</span>
+                  <span className="text-xs font-bold tracking-[0.12em] text-primary">케리 파트너</span>
                 </div>
                 <h3 className="mt-3 text-xl font-bold">{academy.name}</h3>
                 <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground"><MapPin size={15} />{academy.region}</p>
@@ -184,7 +184,7 @@ export function PartnerAcademies() {
       </Container>
       {selected && (
         <EditorialDialog title={`${selected.name} 소개`} onClose={() => setSelected(null)}>
-          <p className="eyebrow">KERRI PARTNER</p>
+          <p className="eyebrow">케리 파트너</p>
           <h3 className="mt-4 pr-10 text-2xl font-bold">{selected.name}</h3>
           <p className="mt-2 text-muted-foreground">{selected.address || selected.region}</p>
           <img src={selected.imageUrl} alt={selected.imageAlt} className="mt-6 aspect-[16/10] w-full rounded-xl object-cover" />

@@ -227,7 +227,7 @@ export function CoachDay() {
       <div className="hidden lg:sticky lg:top-16 lg:block lg:h-[calc(100svh-4rem)] lg:min-h-[640px]">
         <Container className="grid h-full grid-cols-[0.78fr_1.22fr] items-center gap-20 py-10">
           <div>
-            <p className="eyebrow">A Coach's Day</p>
+            <p className="eyebrow">코치의 하루</p>
             <h2 className="display-2 mt-4 break-keep">코치의 하루가<br />하나의 기록으로</h2>
             <p className="lead mt-5 max-w-[32ch] break-keep">레슨 준비부터 회원의 성장까지,<br />흩어진 순간을 하나로 연결합니다.</p>
             <ol className="mt-9 border-t border-border">
@@ -278,7 +278,7 @@ export function CoachDay() {
 
       <Container className="py-16 sm:py-20 lg:hidden">
         <SectionHead
-          eyebrow="A Coach's Day"
+          eyebrow="코치의 하루"
           title={<>코치의 하루가<br />하나의 기록으로</>}
           body={<>레슨 준비부터 회원의 성장까지<br />흩어진 순간을 하나로 연결합니다.</>}
         />
@@ -386,7 +386,7 @@ export function AiRecord() {
     <Section id="ai-record" className="py-20 sm:py-24 lg:py-32">
       <Container>
         <SectionHead
-          eyebrow="AI Lesson Report"
+          eyebrow="AI 레슨 기록"
           title={<>코치의 말이<br />회원의 성장 기록이 됩니다</>}
           body="레슨 내용을 정리하고 코치가 검토하면, 회원은 자신의 기록과 다음 목표를 다시 확인할 수 있습니다."
         />
@@ -452,7 +452,7 @@ export function Operations() {
     <Section id="operations" className="py-20 sm:py-24 lg:py-32">
       <Container>
         <SectionHead
-          eyebrow="Simple Operation"
+          eyebrow="간편한 운영 관리"
           title={<>레슨 밖의 운영도<br />가볍고 명확하게</>}
           body="회원과 일정, 출석과 결제까지. 코치가 매일 확인하는 정보를 한곳에 모았습니다."
         />
@@ -533,7 +533,7 @@ export function Connection() {
       <Container>
         <div className="sand-panel px-6 py-14 sm:px-10 sm:py-16 lg:px-14">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">Coach to Member</p>
+          <p className="eyebrow">코치에서 회원으로</p>
           <h2 className="display-2 mt-4 break-keep">기록이 전달되고<br />코칭이 이어집니다</h2>
           <p className="mx-auto mt-5 max-w-[40ch] break-keep leading-[1.75] text-muted-foreground">
             코치가 남긴 레슨 기록과 일정, 메시지가 회원앱으로 연결됩니다. 레슨이 끝난 뒤에도 코치와 회원의 관계는 계속됩니다.
